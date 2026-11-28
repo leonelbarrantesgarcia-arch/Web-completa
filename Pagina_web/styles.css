@@ -103,11 +103,17 @@ body {
     transition: all 0.3s ease;
 }
 
-.header__search svg {
+.header__search-icon {
     width: 1.125rem;
-    height: 1.5rem;
-    fill: currentColor;
-    transform: translateX(0.03125rem);
+    font-family: "zt-icons";
+    font-size: 1.125rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.5rem;
+}
+
+.header__search-icon::before {
+    content: "\e86e";
 }
 
 .header__search:hover {
@@ -508,6 +514,24 @@ body {
     transform: translateY(-0.0625rem);
 }
 
+@font-face {
+    font-family: "zt-icons";
+    src: url("fonts/zt-icons-fuente.woff") format("woff");
+}
+
+.header__contact-icon {
+    width: 1rem;
+    font-family: "zt-icons";
+    font-size: 1rem;
+    font-style: normal;
+    line-height: 1;
+    font-weight: 400;
+}
+
+.header__contact-icon::before {
+    content: "\e838";
+}
+
 /* -------- HERO -------- */
 
 
@@ -558,6 +582,7 @@ body {
             url("https://www.zerotier.com/wp-content/uploads/2026/04/Home-Hero-BG.jpg");
         background-size: 100% 100%, cover;
         background-position: 0% 0%, 50% 0%;
+        height: calc((100% + 8.5rem) * 1.4);
     }
 
     .hero::after {

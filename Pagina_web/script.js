@@ -236,12 +236,12 @@ const hero = document.querySelector(".hero");
 
 if (hero) {
   // Medido en ZeroTier: cuánto sube el fondo por cada px de (scroll + alto de ventana)
-  const FACTOR = 0.0407;
+  const FACTOR = 0.0571;
   let pendiente = false;
 
   function actualizarFondo() {
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const desplazamiento = -(scrollY + innerHeight) * FACTOR;
+    const desplazamiento = 0.92 - (scrollY + innerHeight) * FACTOR;
 
     hero.style.setProperty("--hero-parallax", `${desplazamiento / rem}rem`);
     pendiente = false;
