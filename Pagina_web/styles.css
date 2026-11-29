@@ -1275,11 +1275,17 @@ body {
     border-radius: 0.25rem;
     background: linear-gradient(-30deg,
             rgba(104, 91, 199, 0.5),
-            rgba(42, 210, 201, 0.5));
+            rgba(42, 210, 201, 0.5),
+            rgba(104, 91, 199, 0.5));
+    backdrop-filter: blur(0.25rem);
     color: #fff;
     font-size: 0.75rem;
     font-weight: 700;
     line-height: 1.125rem;
+}
+
+.card__tag-highlight {
+    mix-blend-mode: soft-light;
 }
 
 /* -------- CONTENIDO DE LA TARJETA -------- */
@@ -2686,6 +2692,8 @@ body {
 }
 
 .footer__logo {
+    position: relative;
+    top: -0.0547rem;
     display: block;
     width: 11.25rem;
     height: auto;
@@ -2693,6 +2701,7 @@ body {
 }
 
 .footer .footer__slogan {
+    margin-top: -0.0625rem;
     margin-bottom: 0.75rem;
     color: #f4f6f8;
     font-size: 1.3125rem;
@@ -2728,8 +2737,6 @@ body {
     font-weight: 500;
     transition: border 0.3s;
 }
-
-
 
 .footer__certificate-link {
     color: #c4cdd5;
@@ -2780,7 +2787,7 @@ body {
 
 .footer .footer__title {
     margin-bottom: 0.75rem;
-    padding-bottom: 0.75rem;
+    padding-bottom: 0.6875rem;
     border-bottom: 1px solid #454f5b;
     color: #dfe3e8;
     font-size: 1rem;
@@ -2900,7 +2907,7 @@ body {
 }
 
 .cta__text {
-    margin: 0 0 0.75rem;
+    margin: 0.0625rem 0 0.75rem;
     color: #f4f6f8;
     font-size: 1rem;
     line-height: 1.5;
@@ -3135,6 +3142,23 @@ body {
 
     .footer__legal-item+.footer__legal-item::before {
         display: none;
+    }
+
+    .cta__text {
+        margin-top: 0;
+    }
+
+    .footer .footer__title {
+        padding-bottom: 0.75rem;
+    }
+
+    .footer .footer__slogan {
+        margin-top: 0;
+        font-size: 1rem;
+    }
+
+    .footer__logo {
+        top: 0;
     }
 }
 
