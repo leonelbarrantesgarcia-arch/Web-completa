@@ -236,12 +236,12 @@ const hero = document.querySelector(".hero");
 
 if (hero) {
   // Medido en ZeroTier: cuánto sube el fondo por cada px de (scroll + alto de ventana)
-  const FACTOR = 0.0407;
+  const FACTOR = 0.0571;
   let pendiente = false;
 
   function actualizarFondo() {
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const desplazamiento = -(scrollY + innerHeight) * FACTOR;
+    const desplazamiento = 0.92 - (scrollY + innerHeight) * FACTOR;
 
     hero.style.setProperty("--hero-parallax", `${desplazamiento / rem}rem`);
     pendiente = false;
@@ -537,3 +537,21 @@ document.addEventListener("DOMContentLoaded", () => {
       .addEventListener("click", () => cambiarItem(item));
   });
 });
+
+// -------- APARICIÓN DE LA IMAGEN DE QUANTUM --------
+
+const quantumImage = document.querySelector(".innovation__stack");
+
+if (quantumImage) {
+  const quantumObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+
+    quantumImage.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 750,
+      fill: "both",
+    });
+    quantumObserver.disconnect();
+  });
+
+  quantumObserver.observe(quantumImage);
+}

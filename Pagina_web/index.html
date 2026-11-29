@@ -9,10 +9,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
-    <!-- Iconos de Google -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
-        rel="stylesheet">
     <!-- Estilos principales -->
     <link rel="stylesheet" href="styles.css">
     <!-- Scripts -->
@@ -41,10 +37,7 @@
             <ul class="header__list">
                 <li class="header__item">
                     <button class="header__search" type="button" aria-label="Buscar">
-                        <svg viewBox="0 -850 1000 1000" aria-hidden="true">
-                            <path transform="scale(1 -1)" stroke="currentColor" stroke-width="18"
-                                d="M391 170Q272 170 189.5 252.5Q107 335 107 454.5Q107 574 190 656.5Q273 739 391.5 739Q510 739 593 656Q676 573 676 454Q676 409 662 367Q649 328 626 298L855 68Q870 53 870 30Q870 7 854.5 -8.5Q839 -24 815.5 -24Q792 -24 777 -9L549 219Q517 196 478 183Q439 170 391 170ZM391 280Q464 280 514.5 331.5Q565 383 565 454.5Q565 526 514 577Q463 628 390.5 628Q318 628 267.5 577.5Q217 527 217 454.5Q217 382 267.5 331Q318 280 391 280Z" />
-                        </svg>
+                        <span class="zt zt-search header__search-icon" aria-hidden="true"></span>
                     </button>
                 </li>
 
@@ -89,45 +82,45 @@
                 <li class="header__main-item header__main-item--menu">
                     <a href="#" class="header__main-link">
                         Industries
-                        <span class="material-symbols-outlined">arrow_drop_down</span>
+                        <span class="zt zt-arrow-drop-down" aria-hidden="true"></span>
                     </a>
                     <div class="dropdown dropdown--industries">
                         <div class="dropdown__column dropdown__column--wide">
                             <h3 class="dropdown__title">Industries</h3>
                             <p class="dropdown__subtitle">Find the right fit for your organization.</p>
                             <ul class="dropdown__list">
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">directions_car</span>Automotive and Transport</a></li>
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">castle</span>Defense</a></li>
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">school</span>Education</a></li>
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">host</span>Enterprise IT</a></li>
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">savings</span>Finance and Banking</a></li>
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">things_to_do</span>Government</a></li>
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">stethoscope</span>Health Care and Pharma</a></li>
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">concierge</span>Hospitality and Gaming</a></li>
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">devices_other</span>IoT and Edge Computing</a></li>
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">precision_manufacturing</span>Manufacturing</a></li>
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">home_work</span>MSPs and Telcos</a></li>
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">terminal_2</span>Builders and Developers</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-directions-car"
+                                            aria-hidden="true"></span>Automotive and Transport</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-castle"
+                                            aria-hidden="true"></span>Defense</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-school"
+                                            aria-hidden="true"></span>Education</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-host"
+                                            aria-hidden="true"></span>Enterprise IT</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-savings"
+                                            aria-hidden="true"></span>Finance and Banking</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-things-to-do"
+                                            aria-hidden="true"></span>Government</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-stethoscope"
+                                            aria-hidden="true"></span>Health Care and Pharma</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-concierge"
+                                            aria-hidden="true"></span>Hospitality and Gaming</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-devices-other"
+                                            aria-hidden="true"></span>IoT and Edge Computing</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-precision-manufacturing"
+                                            aria-hidden="true"></span>Manufacturing</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-home-work"
+                                            aria-hidden="true"></span>MSPs and Telcos</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-terminal-2"
+                                            aria-hidden="true"></span>Builders and Developers</a></li>
                             </ul>
                         </div>
                         <div class="dropdown__card dropdown__card--industries">
-                            <p class="dropdown__category">Customer Story <span class="material-symbols-outlined"
-                                    aria-hidden="true">keyboard_double_arrow_right</span></p>
+                            <p class="dropdown__category">Customer Story <span class="zt zt-keyboard-double-arrow-right"
+                                    aria-hidden="true"></span></p>
                             <h3 class="dropdown__card-title">Mission-Critical Video Made Simple</h3>
-                            <a href="#" class="dropdown__more">See more <span class="material-symbols-outlined"
-                                    aria-hidden="true">arrow_right_alt</span></a>
+                            <a href="#" class="dropdown__more">See more <span class="zt zt-arrow-right-alt"
+                                    aria-hidden="true"></span></a>
                         </div>
                     </div>
                 </li>
@@ -135,52 +128,52 @@
                 <li class="header__main-item header__main-item--menu">
                     <a href="#" class="header__main-link">
                         Resources
-                        <span class="material-symbols-outlined">arrow_drop_down</span>
+                        <span class="zt zt-arrow-drop-down" aria-hidden="true"></span>
                     </a>
                     <div class="dropdown dropdown--resources">
                         <div class="dropdown__card dropdown__card--resources">
-                            <p class="dropdown__category">Customer Story <span class="material-symbols-outlined"
-                                    aria-hidden="true">keyboard_double_arrow_right</span></p>
+                            <p class="dropdown__category">Customer Story <span class="zt zt-keyboard-double-arrow-right"
+                                    aria-hidden="true"></span></p>
                             <h3 class="dropdown__card-title">Secure Connectivity for High-Stakes Forensics</h3>
-                            <a href="#" class="dropdown__more">See more <span class="material-symbols-outlined"
-                                    aria-hidden="true">arrow_right_alt</span></a>
+                            <a href="#" class="dropdown__more">See more <span class="zt zt-arrow-right-alt"
+                                    aria-hidden="true"></span></a>
                         </div>
                         <div class="dropdown__column">
                             <h3 class="dropdown__title">Insights</h3>
                             <p class="dropdown__subtitle">Learn and explore.</p>
                             <ul class="dropdown__list">
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">format_paragraph</span>Blog</a></li>
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">newspaper</span>Newsroom</a></li>
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">animated_images</span>Webinars</a></li>
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">live_tv</span>Videos</a></li>
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">connect_without_contact</span>Podcasts</a></li>
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">biotech</span>Customer Stories</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-format-paragraph"
+                                            aria-hidden="true"></span>Blog</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-newspaper"
+                                            aria-hidden="true"></span>Newsroom</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-animated-images"
+                                            aria-hidden="true"></span>Webinars</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-live-tv"
+                                            aria-hidden="true"></span>Videos</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-connect-without-contact"
+                                            aria-hidden="true"></span>Podcasts</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-biotech"
+                                            aria-hidden="true"></span>Customer Stories</a></li>
                             </ul>
-                            <a href="#" class="dropdown__all">See All Insights <span class="material-symbols-outlined"
-                                    aria-hidden="true">arrow_right_alt</span></a>
+                            <a href="#" class="dropdown__all">See All Insights <span class="zt zt-arrow-right-alt"
+                                    aria-hidden="true"></span></a>
                         </div>
                         <div class="dropdown__column">
                             <h3 class="dropdown__title">Product Resources</h3>
                             <p class="dropdown__subtitle">Build and deploy.</p>
                             <ul class="dropdown__list">
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">rocket_launch</span>Getting Started</a></li>
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">folder_info</span>Documentation</a></li>
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">terminal</span>Developer Tools</a></li>
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">download</span>Downloads</a></li>
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">dictionary</span>Glossary</a></li>
-                                <li><a href="#" class="dropdown__link"><span class="material-symbols-outlined"
-                                            aria-hidden="true">live_help</span>FAQ</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-rocket-launch"
+                                            aria-hidden="true"></span>Getting Started</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-folder-info"
+                                            aria-hidden="true"></span>Documentation</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-terminal"
+                                            aria-hidden="true"></span>Developer Tools</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-download"
+                                            aria-hidden="true"></span>Downloads</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-dictionary"
+                                            aria-hidden="true"></span>Glossary</a></li>
+                                <li><a href="#" class="dropdown__link"><span class="zt zt-live-help"
+                                            aria-hidden="true"></span>FAQ</a></li>
                             </ul>
                         </div>
                     </div>
@@ -200,18 +193,12 @@
             <div class="header__actions">
 
                 <a href="#" class="header__start">
-                    <svg class="icon" viewBox="0 0 1000 1000" aria-hidden="true">
-                        <path
-                            d="M243 496Q272 423 315.5 351.5Q359 280 410 219L353 207Q326 202 300.5 209.5Q275 217 254 238L128 364Q107 383 112.5 412Q118 441 144 453ZM890 65Q778 64 676 110Q576 154 495 235Q444 284 401 350Q361 411 329 479Q322 496 322 516Q324 535 337 548L466 677Q480 691 498 691Q514 692 534 684Q600 653 664 612Q726 571 779 518Q857 440 903 337.5Q949 235 948 124Q948 111 943.5 101Q939 91 930 83Q924 77 912 70Q899 65 890 65ZM601 334Q601 301 624 278Q647 255 679 255Q711 255 736 278Q758 300 758 333.5Q758 367 736 389Q711 412 679 412Q647 412 624 389Q601 366 601 334ZM517 770 560 869Q571 896 599.5 902Q628 908 650 886L776 760Q795 741 803.5 713.5Q812 686 806 660L795 603Q730 657 663 698Q587 742 517 770ZM143 670Q188 627 246 627Q304 627 346.5 669.5Q389 712 389 771Q389 830 346 873Q291 928 213 940Q161 947 57 959Q69 855 77 803Q87 727 143 670Z" />
-                    </svg>
+                    <span class="zt zt-rocket-launch" aria-hidden="true"></span>
                     Start Free
                 </a>
 
                 <a href="#" class="header__contact">
-                    <svg class="icon" viewBox="-6 -21 952 952" aria-hidden="true">
-                        <path
-                            d="M895 875Q884 875 874.5 870.5Q865 866 856 858L778 751H350Q304 751 271.5 718.5Q239 686 239 640V583H688Q715 583 746.5 551Q778 564 778 518V238H840Q887 238 918.5 269.5Q950 301 950 348V819Q950 844 933.5 859.5Q917 875 895 875ZM105 643Q84 643 67 628.5Q50 614 50 588V158Q50 113 82 80Q114 47 160 47H604Q649 47 697 80Q730 113 730 158V435Q730 451 697 483Q649 515 604 515H226L144 627Q135 636 125.5 639.5Q116 643 105 643Z" />
-                    </svg>
+                    <span class="zt zt-forum" aria-hidden="true"></span>
                     Connect With Us
                 </a>
 
@@ -221,7 +208,7 @@
             <button class="header__menu-button" type="button" aria-label="Abrir menú" aria-controls="mobile-menu"
                 aria-expanded="false">
 
-                <img src="img/zerotier-menu.png" alt="" class="header__menu-icon" aria-hidden="true">
+                <span class="zt zt-menu header__menu-icon" aria-hidden="true"></span>
             </button>
 
 
@@ -255,7 +242,7 @@
                             <button class="mobile-menu__nav-button" type="button">
                                 <span class="mobile-menu__nav-text">Platform</span>
                                 <span class="mobile-menu__nav-arrow" aria-hidden="true">
-                                    <img src="img/zerotier-arrow.png" alt="" class="mobile-menu__nav-arrow-icon">
+                                    <span class="zt zt-arrow-drop-down mobile-menu__nav-arrow-icon"></span>
                                 </span>
                             </button>
                         </li>
@@ -264,7 +251,7 @@
                             <button class="mobile-menu__nav-button" type="button">
                                 <span class="mobile-menu__nav-text">Industries</span>
                                 <span class="mobile-menu__nav-arrow" aria-hidden="true">
-                                    <img src="img/zerotier-arrow.png" alt="" class="mobile-menu__nav-arrow-icon">
+                                    <span class="zt zt-arrow-drop-down mobile-menu__nav-arrow-icon"></span>
                                 </span>
                             </button>
                         </li>
@@ -273,7 +260,7 @@
                             <button class="mobile-menu__nav-button" type="button">
                                 <span class="mobile-menu__nav-text">Insights</span>
                                 <span class="mobile-menu__nav-arrow" aria-hidden="true">
-                                    <img src="img/zerotier-arrow.png" alt="" class="mobile-menu__nav-arrow-icon">
+                                    <span class="zt zt-arrow-drop-down mobile-menu__nav-arrow-icon"></span>
                                 </span>
                             </button>
                         </li>
@@ -282,7 +269,7 @@
                             <button class="mobile-menu__nav-button" type="button">
                                 <span class="mobile-menu__nav-text">Product Resources</span>
                                 <span class="mobile-menu__nav-arrow" aria-hidden="true">
-                                    <img src="img/zerotier-arrow.png" alt="" class="mobile-menu__nav-arrow-icon">
+                                    <span class="zt zt-arrow-drop-down mobile-menu__nav-arrow-icon"></span>
                                 </span>
                             </button>
                         </li>
@@ -306,19 +293,13 @@
 
                     <a href="https://www.zerotier.com/connect-with-us/" class="header__contact mobile-menu__contact">
 
-                        <svg class="icon" viewBox="0 0 1000 1000" aria-hidden="true">
-                            <path
-                                d="M895 875Q884 875 874.5 870.5Q865 866 856 858L778 781H350Q304 781 271.5 748.5Q239 716 239 670V628H688Q735 628 766.5 596Q798 564 798 518V238H840Q887 238 918.5 269.5Q950 301 950 348V819Q950 844 933.5 859.5Q917 875 895 875ZM105 643Q84 643 67 628.5Q50 614 50 588V158Q50 113 82 80Q114 47 160 47H604Q649 47 682 80Q715 113 715 158V435Q715 481 682 513Q649 545 604 545H226L144 627Q135 636 125.5 639.5Q116 643 105 643Z" />
-                        </svg>
+                        <span class="zt zt-forum" aria-hidden="true"></span>
                         Connect With Us
                     </a>
 
                     <a href="https://central.zerotier.com/" class="header__start mobile-menu__start">
 
-                        <svg class="icon" viewBox="0 0 1000 1000" aria-hidden="true">
-                            <path
-                                d="M243 496Q272 423 315.5 351.5Q359 280 410 219L353 207Q326 202 300.5 209.5Q275 217 254 238L128 364Q107 383 112.5 412Q118 441 144 453ZM890 65Q778 64 676 110Q576 154 495 235Q444 284 401 350Q361 411 329 479Q322 496 322 516Q324 535 337 548L466 677Q480 691 498 691Q514 692 534 684Q600 653 664 612Q726 571 779 518Q857 440 903 337.5Q949 235 948 124Q948 111 943.5 101Q939 91 930 83Q924 77 912 70Q899 65 890 65ZM601 334Q601 301 624 278Q647 255 679 255Q711 255 736 278Q758 300 758 333.5Q758 367 736 389Q711 412 679 412Q647 412 624 389Q601 366 601 334ZM517 770 560 869Q571 896 599.5 902Q628 908 650 886L776 760Q795 741 803.5 713.5Q812 686 806 660L795 603Q730 657 663 698Q587 742 517 770ZM143 670Q188 627 246 627Q304 627 346.5 669.5Q389 712 389 771Q389 830 346 873Q291 928 213 940Q161 947 57 959Q69 855 77 803Q87 727 143 670Z" />
-                        </svg>
+                        <span class="zt zt-rocket-launch" aria-hidden="true"></span>
                         Start Free
                     </a>
 
@@ -380,10 +361,8 @@
                                 <div class="card__heading-group">
                                     <p class="card__category">
                                         Blog
-                                        <svg class="icon card__chevron" viewBox="0 0 1000 1000" aria-hidden="true">
-                                            <path
-                                                d="M377 500 225 347Q209 331 209 309Q209 285 224.5 269.5Q240 254 263 254Q286 254 302 270L493 461Q501 468 505 478Q509 488 509 500Q509 512 505 521.5Q501 531 493 539L302 730Q286 746 263 746Q240 746 224.5 730.5Q209 715 209 691.5Q209 668 225 653ZM659 500 507 347Q491 331 491 309Q491 285 506.5 269.5Q522 254 545 254Q568 254 584 270L775 461Q783 468 787 478Q791 488 791 500Q791 512 787 521.5Q783 531 775 539L584 730Q568 746 545 746Q522 746 506.5 730.5Q491 715 491 691.5Q491 668 507 653Z" />
-                                        </svg>
+                                        <span class="zt zt-keyboard-double-arrow-right card__chevron"
+                                            aria-hidden="true"></span>
                                     </p>
                                     <h3 class="card__title">Don’t Bank on Yesterday’s Encryption: Why Financial
                                         Institutions
@@ -394,10 +373,7 @@
                                     Quantum Threat report,</p>
                                 <a href="#" class="card__more">
                                     See more
-                                    <svg class="icon card__arrow" viewBox="0 0 1000 1000" aria-hidden="true">
-                                        <path
-                                            d="M642 555H202Q179 555 163 539Q147 523 147 500Q147 477 163 461Q179 445 202 445H642L545 348Q529 330 530 309Q530 286 545 271Q562 254 584.5 254Q607 254 623 270L814 461Q823 468 826.5 478Q830 488 830 500Q830 512 826.5 521.5Q823 531 814 539L623 730Q605 746 584 746Q560 744 545 729Q530 714 530 691Q529 670 545 652Z" />
-                                    </svg>
+                                    <span class="zt zt-arrow-right-alt card__arrow" aria-hidden="true"></span>
                                 </a>
                             </div>
                         </article>
@@ -409,7 +385,9 @@
 
                                 <div class="card__content">
                                     <p class="card__category">
-                                        Press Release »
+                                        Press Release
+                                        <span class="zt zt-keyboard-double-arrow-right card__chevron"
+                                            aria-hidden="true"></span>
                                     </p>
 
                                     <h3 class="card__title">
@@ -418,10 +396,7 @@
 
                                     <a href="#" class="card__more">
                                         See more
-                                        <svg class="icon card__arrow" viewBox="0 0 1000 1000" aria-hidden="true">
-                                            <path
-                                                d="M642 555H202Q179 555 163 539Q147 523 147 500Q147 477 163 461Q179 445 202 445H642L545 348Q529 330 530 309Q530 286 545 271Q562 254 584.5 254Q607 254 623 270L814 461Q823 468 826.5 478Q830 488 830 500Q830 512 826.5 521.5Q823 531 814 539L623 730Q605 746 584 746Q560 744 545 729Q530 714 530 691Q529 670 545 652Z" />
-                                        </svg>
+                                        <span class="zt zt-arrow-right-alt card__arrow" aria-hidden="true"></span>
                                     </a>
                                 </div>
                             </article>
@@ -442,7 +417,8 @@
         </div>
         <section class="trusted">
             <div class="trusted__content">
-                <h3 class="trusted__label">Trusted by <span aria-hidden="true">»</span></h3>
+                <h3 class="trusted__label">Trusted by<span class="zt zt-keyboard-double-arrow-right trusted__arrow"
+                        aria-hidden="true"></span></h3>
                 <h2 class="trusted__title">
                     <span class="trusted__gradient">4M+</span>
                     Devices<br class="trusted__title-break">
@@ -477,7 +453,7 @@
                     <div class="innovation__heading">
                         <div class="innovation__label-row">
                             <h3 class="innovation__label">Innovation</h3>
-                            <span class="innovation__arrow" aria-hidden="true">»</span>
+                            <span class="zt zt-keyboard-double-arrow-right innovation__arrow" aria-hidden="true"></span>
                         </div>
                         <h2 class="innovation__title">ZeroTier Quantum™</h2>
                     </div>
@@ -493,7 +469,7 @@
                     </div>
 
                     <a href="#" class="innovation__button">
-                        <span class="material-symbols-outlined" aria-hidden="true">sync</span>
+                        <span class="zt zt-orbit" aria-hidden="true"></span>
                         Explore ZeroTier Quantum
                     </a>
                 </div>
@@ -511,7 +487,7 @@
                     <div class="benefits__heading">
                         <div class="benefits__label-row">
                             <h3 class="benefits__label">Benefits</h3>
-                            <span class="benefits__arrow" aria-hidden="true">»</span>
+                            <span class="zt zt-keyboard-double-arrow-right benefits__arrow" aria-hidden="true"></span>
                         </div>
                         <h2 class="benefits__title">Why Organizations Choose ZeroTier</h2>
                     </div>
@@ -520,12 +496,12 @@
                         <div class="accordion__item is-active">
                             <button class="accordion__trigger" type="button" id="benefits-trigger-1"
                                 aria-expanded="true" aria-controls="benefits-panel-1">
-                                <span class="accordion__icon material-symbols-outlined" aria-hidden="true">code</span>
+                                <span class="zt zt-code-xml accordion__icon" aria-hidden="true"></span>
                                 <span class="accordion__title">No hardware</span>
-                                <span class="accordion__caret accordion__caret--closed material-symbols-outlined"
-                                    aria-hidden="true">arrow_drop_down</span>
-                                <span class="accordion__caret accordion__caret--open material-symbols-outlined"
-                                    aria-hidden="true">arrow_drop_up</span>
+                                <span class="zt zt-arrow-drop-down accordion__caret accordion__caret--closed"
+                                    aria-hidden="true"></span>
+                                <span class="zt zt-arrow-drop-up accordion__caret accordion__caret--open"
+                                    aria-hidden="true"></span>
                             </button>
                             <div class="accordion__content" id="benefits-panel-1" role="region"
                                 aria-labelledby="benefits-trigger-1">
@@ -537,12 +513,12 @@
                         <div class="accordion__item">
                             <button class="accordion__trigger" type="button" id="benefits-trigger-2"
                                 aria-expanded="false" aria-controls="benefits-panel-2">
-                                <span class="accordion__icon material-symbols-outlined" aria-hidden="true">layers</span>
+                                <span class="zt zt-stacks accordion__icon" aria-hidden="true"></span>
                                 <span class="accordion__title">No complex networking stacks</span>
-                                <span class="accordion__caret accordion__caret--closed material-symbols-outlined"
-                                    aria-hidden="true">arrow_drop_down</span>
-                                <span class="accordion__caret accordion__caret--open material-symbols-outlined"
-                                    aria-hidden="true">arrow_drop_up</span>
+                                <span class="zt zt-arrow-drop-down accordion__caret accordion__caret--closed"
+                                    aria-hidden="true"></span>
+                                <span class="zt zt-arrow-drop-up accordion__caret accordion__caret--open"
+                                    aria-hidden="true"></span>
                             </button>
                             <div class="accordion__content" id="benefits-panel-2" role="region"
                                 aria-labelledby="benefits-trigger-2">
@@ -553,12 +529,12 @@
                         <div class="accordion__item">
                             <button class="accordion__trigger" type="button" id="benefits-trigger-3"
                                 aria-expanded="false" aria-controls="benefits-panel-3">
-                                <span class="accordion__icon material-symbols-outlined" aria-hidden="true">hub</span>
+                                <span class="zt zt-network-node accordion__icon" aria-hidden="true"></span>
                                 <span class="accordion__title">No centralized chokepoints</span>
-                                <span class="accordion__caret accordion__caret--closed material-symbols-outlined"
-                                    aria-hidden="true">arrow_drop_down</span>
-                                <span class="accordion__caret accordion__caret--open material-symbols-outlined"
-                                    aria-hidden="true">arrow_drop_up</span>
+                                <span class="zt zt-arrow-drop-down accordion__caret accordion__caret--closed"
+                                    aria-hidden="true"></span>
+                                <span class="zt zt-arrow-drop-up accordion__caret accordion__caret--open"
+                                    aria-hidden="true"></span>
                             </button>
                             <div class="accordion__content" id="benefits-panel-3" role="region"
                                 aria-labelledby="benefits-trigger-3">
@@ -594,7 +570,7 @@
                 <div class="industries__heading">
                     <div class="industries__label-row">
                         <h3 class="industries__label">Industries</h3>
-                        <span class="industries__arrow" aria-hidden="true">»</span>
+                        <span class="zt zt-keyboard-double-arrow-right industries__arrow" aria-hidden="true"></span>
                     </div>
                     <h2 class="industries__title">Trusted Across Critical Industries</h2>
                 </div>
@@ -607,8 +583,7 @@
                 <a href="#" class="industries__card industries__card--defense">
                     <div class="industries__card-head">
                         <h3 class="industries__card-title">Defense</h3>
-                        <span class="industries__card-arrow material-symbols-outlined"
-                            aria-hidden="true">arrow_forward</span>
+                        <span class="zt zt-arrow-right-alt industries__card-arrow" aria-hidden="true"></span>
                     </div>
                     <p class="industries__card-text">Mission-critical networking that holds under adversarial
                         conditions.</p>
@@ -617,8 +592,7 @@
                 <a href="#" class="industries__card industries__card--manufacturing">
                     <div class="industries__card-head">
                         <h3 class="industries__card-title">Manufacturing</h3>
-                        <span class="industries__card-arrow material-symbols-outlined"
-                            aria-hidden="true">arrow_forward</span>
+                        <span class="zt zt-arrow-right-alt industries__card-arrow" aria-hidden="true"></span>
                     </div>
                     <p class="industries__card-text">Secure connectivity across factories, robotics, and distributed
                         systems.
@@ -628,8 +602,7 @@
                 <a href="#" class="industries__card industries__card--government">
                     <div class="industries__card-head">
                         <h3 class="industries__card-title">Government</h3>
-                        <span class="industries__card-arrow material-symbols-outlined"
-                            aria-hidden="true">arrow_forward</span>
+                        <span class="zt zt-arrow-right-alt industries__card-arrow" aria-hidden="true"></span>
                     </div>
                     <p class="industries__card-text">Secure, sovereign networking for federal, state, and local
                         missions.</p>
@@ -638,7 +611,7 @@
             <div class="industries__more">
                 <a href="#" class="industries__more-link">
                     Explore All Industries
-                    <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                    <span class="zt zt-arrow-right-alt" aria-hidden="true"></span>
                 </a>
             </div>
         </div>
@@ -651,17 +624,11 @@
                     has an option that fits you.</p>
                 <div class="cta__actions">
                     <a href="#" class="cta__start">
-                        <svg class="icon" viewBox="0 0 1000 1000" aria-hidden="true">
-                            <path
-                                d="M243 496Q272 423 315.5 351.5Q359 280 410 219L353 207Q326 202 300.5 209.5Q275 217 254 238L128 364Q107 383 112.5 412Q118 441 144 453ZM890 65Q778 64 676 110Q576 154 495 235Q444 284 401 350Q361 411 329 479Q322 496 322 516Q324 535 337 548L466 677Q480 691 498 691Q514 692 534 684Q600 653 664 612Q726 571 779 518Q857 440 903 337.5Q949 235 948 124Q948 111 943.5 101Q939 91 930 83Q924 77 912 70Q899 65 890 65ZM601 334Q601 301 624 278Q647 255 679 255Q711 255 736 278Q758 300 758 333.5Q758 367 736 389Q711 412 679 412Q647 412 624 389Q601 366 601 334ZM517 770 560 869Q571 896 599.5 902Q628 908 650 886L776 760Q795 741 803.5 713.5Q812 686 806 660L795 603Q730 657 663 698Q587 742 517 770ZM143 670Q188 627 246 627Q304 627 346.5 669.5Q389 712 389 771Q389 830 346 873Q291 928 213 940Q161 947 57 959Q69 855 77 803Q87 727 143 670Z" />
-                        </svg>
+                        <span class="zt zt-rocket-launch" aria-hidden="true"></span>
                         Start Free
                     </a>
                     <a href="#" class="cta__contact">
-                        <svg class="icon" viewBox="0 0 1000 1000" aria-hidden="true">
-                            <path
-                                d="M895 875Q884 875 874.5 870.5Q865 866 856 858L778 781H350Q304 781 271.5 748.5Q239 716 239 670V628H688Q735 628 766.5 596Q798 564 798 518V238H840Q887 238 918.5 269.5Q950 301 950 348V819Q950 844 933.5 859.5Q917 875 895 875ZM105 643Q84 643 67 628.5Q50 614 50 588V158Q50 113 82 80Q114 47 160 47H604Q649 47 682 80Q715 113 715 158V435Q715 481 682 513Q649 545 604 545H226L144 627Q135 636 125.5 639.5Q116 643 105 643Z" />
-                        </svg>
+                        <span class="zt zt-forum" aria-hidden="true"></span>
                         Connect With Us
                     </a>
                 </div>
@@ -685,47 +652,32 @@
                             <ul class="footer__badges">
                                 <li class="footer__certificate">
                                     <a href="#" class="footer__badge">
-                                        <svg class="icon" viewBox="0 0 1000 1000" aria-hidden="true">
-                                            <path
-                                                d="M430 667H570Q591 667 608 651Q625 635 625 611V500Q625 482 613 470Q601 458 583 458V417Q583 382 559 357.5Q535 333 500.5 333Q466 333 441.5 357.5Q417 382 417 417V458Q399 458 387 470Q375 482 375 500V611Q375 635 392 651Q409 667 430 667ZM458 458V417Q458 399 470 387Q482 375 500 375Q518 375 530 387Q542 399 542 417V458ZM482 930Q481 930 479 930Q470 928 465 926Q319 877 234 745Q147 611 147 462V271Q147 235 167.5 207Q188 179 219 168L461 77Q479 70 500 70Q521 70 539 77L782 168Q812 179 834 208Q853 236 853 271V462Q853 611 767 744Q681 877 535 926Q530 928 521 930H518Q512 931 500 931Q488 931 482 930Z" />
-                                        </svg>
+                                        <span class="zt zt-shield-lock" aria-hidden="true"></span>
                                         FIPS 140-3
                                     </a>
                                     <a href="#" class="footer__certificate-link">Certificate #5424</a>
                                 </li>
                                 <li>
                                     <a href="#" class="footer__badge">
-                                        <svg class="icon" viewBox="0 0 1000 1000" aria-hidden="true">
-                                            <path
-                                                d="M430 667H570Q591 667 608 651Q625 635 625 611V500Q625 482 613 470Q601 458 583 458V417Q583 382 559 357.5Q535 333 500.5 333Q466 333 441.5 357.5Q417 382 417 417V458Q399 458 387 470Q375 482 375 500V611Q375 635 392 651Q409 667 430 667ZM458 458V417Q458 399 470 387Q482 375 500 375Q518 375 530 387Q542 399 542 417V458ZM482 930Q481 930 479 930Q470 928 465 926Q319 877 234 745Q147 611 147 462V271Q147 235 167.5 207Q188 179 219 168L461 77Q479 70 500 70Q521 70 539 77L782 168Q812 179 834 208Q853 236 853 271V462Q853 611 767 744Q681 877 535 926Q530 928 521 930H518Q512 931 500 931Q488 931 482 930Z" />
-                                        </svg>
+                                        <span class="zt zt-shield-lock" aria-hidden="true"></span>
                                         FIPS 203
                                     </a>
                                 </li>
                                 <li>
                                     <a href="#" class="footer__badge">
-                                        <svg class="icon" viewBox="0 0 1000 1000" aria-hidden="true">
-                                            <path
-                                                d="M430 667H570Q591 667 608 651Q625 635 625 611V500Q625 482 613 470Q601 458 583 458V417Q583 382 559 357.5Q535 333 500.5 333Q466 333 441.5 357.5Q417 382 417 417V458Q399 458 387 470Q375 482 375 500V611Q375 635 392 651Q409 667 430 667ZM458 458V417Q458 399 470 387Q482 375 500 375Q518 375 530 387Q542 399 542 417V458ZM482 930Q481 930 479 930Q470 928 465 926Q319 877 234 745Q147 611 147 462V271Q147 235 167.5 207Q188 179 219 168L461 77Q479 70 500 70Q521 70 539 77L782 168Q812 179 834 208Q853 236 853 271V462Q853 611 767 744Q681 877 535 926Q530 928 521 930H518Q512 931 500 931Q488 931 482 930Z" />
-                                        </svg>
+                                        <span class="zt zt-shield-lock" aria-hidden="true"></span>
                                         FIPS 204
                                     </a>
                                 </li>
                                 <li>
                                     <a href="#" class="footer__badge">
-                                        <svg class="icon" viewBox="0 0 1000 1000" aria-hidden="true">
-                                            <path
-                                                d="M430 667H570Q591 667 608 651Q625 635 625 611V500Q625 482 613 470Q601 458 583 458V417Q583 382 559 357.5Q535 333 500.5 333Q466 333 441.5 357.5Q417 382 417 417V458Q399 458 387 470Q375 482 375 500V611Q375 635 392 651Q409 667 430 667ZM458 458V417Q458 399 470 387Q482 375 500 375Q518 375 530 387Q542 399 542 417V458ZM482 930Q481 930 479 930Q470 928 465 926Q319 877 234 745Q147 611 147 462V271Q147 235 167.5 207Q188 179 219 168L461 77Q479 70 500 70Q521 70 539 77L782 168Q812 179 834 208Q853 236 853 271V462Q853 611 767 744Q681 877 535 926Q530 928 521 930H518Q512 931 500 931Q488 931 482 930Z" />
-                                        </svg>
+                                        <span class="zt zt-shield-lock" aria-hidden="true"></span>
                                         SOC 2 Type II
                                     </a>
                                 </li>
                                 <li>
                                     <a href="#" class="footer__badge">
-                                        <svg class="icon" viewBox="0 0 1000 1000" aria-hidden="true">
-                                            <path
-                                                d="M430 667H570Q591 667 608 651Q625 635 625 611V500Q625 482 613 470Q601 458 583 458V417Q583 382 559 357.5Q535 333 500.5 333Q466 333 441.5 357.5Q417 382 417 417V458Q399 458 387 470Q375 482 375 500V611Q375 635 392 651Q409 667 430 667ZM458 458V417Q458 399 470 387Q482 375 500 375Q518 375 530 387Q542 399 542 417V458ZM482 930Q481 930 479 930Q470 928 465 926Q319 877 234 745Q147 611 147 462V271Q147 235 167.5 207Q188 179 219 168L461 77Q479 70 500 70Q521 70 539 77L782 168Q812 179 834 208Q853 236 853 271V462Q853 611 767 744Q681 877 535 926Q530 928 521 930H518Q512 931 500 931Q488 931 482 930Z" />
-                                        </svg>
+                                        <span class="zt zt-shield-lock" aria-hidden="true"></span>
                                         GDPR
                                     </a>
                                 </li>
