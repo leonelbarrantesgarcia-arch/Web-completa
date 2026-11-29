@@ -2104,7 +2104,7 @@ body {
 }
 
 .benefits__container {
-    max-width: 78.5rem;
+    max-width: 80rem;
     margin: 0 auto;
 }
 
@@ -2202,6 +2202,11 @@ body {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+.accordion__icon::before {
+    position: relative;
+    top: 0.0625rem;
+}
+
 .accordion__item.is-active .accordion__icon {
     background-color: #685bc7;
     color: #fff;
@@ -2231,6 +2236,11 @@ body {
     background-color: #fff;
     color: #637381;
     font-size: 1.5rem;
+}
+
+.accordion__caret::before {
+    position: relative;
+    top: 0.0625rem;
 }
 
 .accordion__caret--open {
@@ -2411,7 +2421,7 @@ body {
 
 .industries__arrow {
     align-self: flex-start;
-    margin-top: 0.5625rem;
+    margin-top: 0.5rem;
     color: #b3ade3;
     font-size: 1.125rem;
 }
