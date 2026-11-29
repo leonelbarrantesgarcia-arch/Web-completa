@@ -11,11 +11,169 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* -------- HEADER -------- */
+/* -------- ICONOS (fuente zt-icons) -------- */
 
-.header .material-symbols-outlined {
-    font-variation-settings: 'FILL' 1, 'wght' 400, 'opsz' 20;
+@font-face {
+    font-family: "zt-icons";
+    src: url("fonts/zt-icons-fuente.woff") format("woff");
 }
+
+/* Va al inicio para que cada componente pueda cambiar tamaño o display */
+.zt {
+    display: inline-block;
+    flex-shrink: 0;
+    font-family: "zt-icons";
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.zt-animated-images::before {
+    content: "\e803";
+}
+
+.zt-arrow-drop-down::before {
+    content: "\e808";
+}
+
+.zt-arrow-drop-up::before {
+    content: "\e809";
+}
+
+.zt-arrow-right-alt::before {
+    content: "\e80c";
+}
+
+.zt-biotech::before {
+    content: "\e814";
+}
+
+.zt-castle::before {
+    content: "\e816";
+}
+
+.zt-code-xml::before {
+    content: "\e835";
+}
+
+.zt-concierge::before {
+    content: "\e82f";
+}
+
+.zt-connect-without-contact::before {
+    content: "\e832";
+}
+
+.zt-devices-other::before {
+    content: "\e821";
+}
+
+.zt-dictionary::before {
+    content: "\e822";
+}
+
+.zt-directions-car::before {
+    content: "\e823";
+}
+
+.zt-download::before {
+    content: "\e824";
+}
+
+.zt-folder-info::before {
+    content: "\e82c";
+}
+
+.zt-format-paragraph::before {
+    content: "\e82e";
+}
+
+.zt-forum::before {
+    content: "\e838";
+}
+
+.zt-home-work::before {
+    content: "\e83b";
+}
+
+.zt-host::before {
+    content: "\e833";
+}
+
+.zt-keyboard-double-arrow-right::before {
+    content: "\e846";
+}
+
+.zt-live-help::before {
+    content: "\e847";
+}
+
+.zt-live-tv::before {
+    content: "\e84a";
+}
+
+.zt-menu::before {
+    content: "\e854";
+}
+
+.zt-network-node::before {
+    content: "\e85e";
+}
+
+.zt-newspaper::before {
+    content: "\e857";
+}
+
+.zt-orbit::before {
+    content: "\e85b";
+}
+
+.zt-precision-manufacturing::before {
+    content: "\e85d";
+}
+
+.zt-rocket-launch::before {
+    content: "\e868";
+}
+
+.zt-savings::before {
+    content: "\e86c";
+}
+
+.zt-school::before {
+    content: "\e86d";
+}
+
+.zt-search::before {
+    content: "\e86e";
+}
+
+.zt-shield-lock::before {
+    content: "\e871";
+}
+
+.zt-stacks::before {
+    content: "\e878";
+}
+
+.zt-stethoscope::before {
+    content: "\e879";
+}
+
+.zt-terminal::before {
+    content: "\e87f";
+}
+
+.zt-terminal-2::before {
+    content: "\e87e";
+}
+
+.zt-things-to-do::before {
+    content: "\e881";
+}
+
+/* -------- HEADER -------- */
 
 
 .header {
@@ -105,15 +263,8 @@ body {
 
 .header__search-icon {
     width: 1.125rem;
-    font-family: "zt-icons";
     font-size: 1.125rem;
-    font-style: normal;
-    font-weight: 400;
     line-height: 1.5rem;
-}
-
-.header__search-icon::before {
-    content: "\e86e";
 }
 
 .header__search:hover {
@@ -195,7 +346,7 @@ body {
     width: 1rem;
     height: 1rem;
     margin-left: 0.3125rem;
-    font-size: 1.25rem;
+    font-size: 1rem;
     line-height: 1;
 }
 
@@ -319,7 +470,7 @@ body {
     white-space: nowrap;
 }
 
-.dropdown .material-symbols-outlined {
+.dropdown .zt {
     display: block;
     width: 1rem;
     overflow: hidden;
@@ -340,7 +491,7 @@ body {
     text-decoration: none;
 }
 
-.dropdown__all .material-symbols-outlined {
+.dropdown__all .zt {
     line-height: 1rem;
 }
 
@@ -391,7 +542,7 @@ body {
     line-height: 1.5rem;
 }
 
-.dropdown .dropdown__category .material-symbols-outlined {
+.dropdown .dropdown__category .zt {
     width: 0.75rem;
     font-size: 0.75rem;
 }
@@ -512,24 +663,6 @@ body {
 
 .header__contact:hover {
     transform: translateY(-0.0625rem);
-}
-
-@font-face {
-    font-family: "zt-icons";
-    src: url("fonts/zt-icons-fuente.woff") format("woff");
-}
-
-.header__contact-icon {
-    width: 1rem;
-    font-family: "zt-icons";
-    font-size: 1rem;
-    font-style: normal;
-    line-height: 1;
-    font-weight: 400;
-}
-
-.header__contact-icon::before {
-    content: "\e838";
 }
 
 /* -------- HERO -------- */
@@ -962,17 +1095,12 @@ body {
 
 .card__arrow {
     margin-top: 0.125rem;
-    stroke: currentColor;
-    stroke-width: 10;
 }
 
-.icon.card__chevron {
+.card__chevron {
     position: relative;
     top: 0.125rem;
-    width: 0.75rem;
-    height: 0.75rem;
-    stroke: currentColor;
-    stroke-width: 25;
+    font-size: 0.75rem;
 }
 
 .card--blog .card__more {
@@ -1187,11 +1315,6 @@ body {
     line-height: 1.5rem;
 }
 
-.card__category span,
-.card__more span {
-    font-size: 1rem;
-}
-
 /* Título */
 
 .card__title {
@@ -1290,6 +1413,14 @@ body {
     z-index: 2;
 }
 
+
+/* -------- FLECHA DE TRUSTED BY -------- */
+
+.trusted__arrow {
+    margin: 0.5rem 0 0 0.25rem;
+    font-size: 1.125rem;
+    vertical-align: top;
+}
 
 /* -------- DOS FILAS DE LOGOS -------- */
 
@@ -1431,6 +1562,12 @@ body {
     font-size: 1.3125rem;
     font-weight: 500;
     line-height: 1.5;
+}
+
+.innovation__arrow {
+    margin-top: 0.5625rem;
+    font-size: 1.125rem;
+    line-height: 1;
 }
 
 .innovation__title {
@@ -1610,6 +1747,15 @@ body {
         bottom: -0.125rem;
     }
 
+    .innovation__stack {
+        top: -7.5%;
+        left: calc(-8.6425% - 0.375rem);
+        width: 117.285%;
+        height: 115%;
+        object-position: 0% 50%;
+        transform: none;
+    }
+
 }
 
 @media (min-width: 81.25rem) {
@@ -1682,7 +1828,7 @@ body {
         display: block;
         width: 1.125rem;
         height: 1.125rem;
-        object-fit: contain;
+        font-size: 1.125rem;
         flex-shrink: 0;
     }
 }
@@ -1859,6 +2005,10 @@ body {
         font-size: 1rem;
     }
 
+    .trusted__arrow {
+        margin-top: 0.3125rem;
+    }
+
     .trusted__title {
         font-size: 2rem;
     }
@@ -1921,9 +2071,12 @@ body {
     }
 
     .innovation__label,
-    .innovation__arrow,
     .innovation__subtitle {
         font-size: 1rem;
+    }
+
+    .innovation__arrow {
+        margin-top: 0.3125rem;
     }
 
     .innovation__title {
@@ -2006,10 +2159,6 @@ body {
 }
 
 /* -------- ACORDEÓN -------- */
-
-.accordion .material-symbols-outlined {
-    font-variation-settings: 'FILL' 1, 'wght' 400, 'opsz' 24;
-}
 
 .accordion__item {
     border-radius: 8px;
@@ -2256,14 +2405,10 @@ body {
 }
 
 .industries__arrow {
-    width: 1.125rem;
-    height: 1.5rem;
-    margin-top: 0.125rem;
+    align-self: flex-start;
+    margin-top: 0.5625rem;
     color: #b3ade3;
     font-size: 1.125rem;
-    font-weight: 400;
-    line-height: 1.125rem;
-    text-align: center;
 }
 
 .industries__title {
@@ -2354,7 +2499,6 @@ body {
     align-self: flex-start;
     color: #ffb441;
     font-size: 1.5rem;
-    font-variation-settings: 'wght' 700;
     transition: transform 0.5s ease;
 }
 
@@ -2393,9 +2537,8 @@ body {
     gap: 0.75rem;
 }
 
-.industries__more-link .material-symbols-outlined {
+.industries__more-link .zt {
     font-size: 1rem;
-    font-variation-settings: 'wght' 700;
 }
 
 /* Hover de las tarjetas */
@@ -2430,6 +2573,10 @@ body {
 
     .industries__label {
         font-size: 1rem;
+    }
+
+    .industries__arrow {
+        margin-top: 0.3125rem;
     }
 
     .industries__title {
@@ -2776,13 +2923,6 @@ body {
     gap: 0.75rem;
 }
 
-.icon {
-    flex-shrink: 0;
-    width: 1rem;
-    height: 1rem;
-    fill: currentColor;
-}
-
 .cta__contact {
     position: relative;
     padding: 0.75rem 1.25rem;
@@ -3117,8 +3257,8 @@ body {
 .mobile-menu__nav-arrow-icon {
     display: block;
     width: 0.8125rem;
-    height: 0.8125rem;
-    object-fit: contain;
+    font-size: 0.8125rem;
+    line-height: 1;
 }
 
 /* -------- BOTONES DEL MENÚ MÓVIL -------- */
@@ -3175,7 +3315,7 @@ body {
         display: block;
         width: 1.125rem;
         height: 1.125rem;
-        object-fit: contain;
+        font-size: 1.125rem;
     }
 }
 
