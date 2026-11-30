@@ -1579,7 +1579,7 @@ body {
 }
 
 .innovation__arrow {
-    margin-top: 0.5625rem;
+    margin-top: 0.547rem;
     font-size: 1.125rem;
     line-height: 1;
 }
@@ -1767,7 +1767,7 @@ body {
         top: 0;
         right: 0;
         bottom: 0;
-        left: -0.75rem;
+        left: 0;
         z-index: 2;
         scale: 1.15;
     }
@@ -1781,6 +1781,11 @@ body {
         transform: none;
     }
 
+    .innovation__subtitle {
+        position: relative;
+        top: 0.004rem;
+    }
+
 }
 
 @media (min-width: 81.25rem) {
@@ -1789,8 +1794,15 @@ body {
     .trusted {
         padding-inline: 0;
     }
-}
 
+    .innovation__stack-box {
+        left: -0.75rem;
+    }
+
+    .innovation__arrow {
+        margin-top: 0.5625rem;
+    }
+}
 
 /* -------- HEADER RESPONSIVE -------- */
 
@@ -2907,7 +2919,7 @@ body {
     width: 45rem;
     max-width: 100%;
     margin: 0.75rem;
-    padding: 3rem 3rem 3.0625rem;
+    padding: 3rem;
 }
 
 .cta__title {
@@ -2921,7 +2933,7 @@ body {
 }
 
 .cta__text {
-    margin: 0 0 0.75rem;
+    margin: 0.0625rem 0 0.75rem;
     color: #f4f6f8;
     font-size: 1rem;
     line-height: 1.5;
@@ -3459,9 +3471,16 @@ body {
     }
 }
 
-@media (min-width: 48rem) {
-    .footer .footer__title {
+/* -------- AJUSTE INDUSTRIES (menos de 1300px) -------- */
+
+@media (min-width: 48rem) and (max-width: 81.1875rem) {
+
+    .industries__arrow {
+        margin-top: 0.547rem;
+    }
+
+    .industries__title {
         position: relative;
-        top: -0.0625rem;
+        top: 0.004rem;
     }
 }
