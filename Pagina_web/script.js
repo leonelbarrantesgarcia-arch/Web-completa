@@ -543,13 +543,19 @@ document.addEventListener("DOMContentLoaded", () => {
 const quantumImage = document.querySelector(".innovation__stack");
 
 if (quantumImage) {
+  const quantumBox = quantumImage.parentElement;
+
   const quantumObserver = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
 
-    quantumImage.animate([{ opacity: 0 }, { opacity: 1 }], {
-      duration: 750,
-      fill: "both",
-    });
+    // En móvil el contenedor no se dibuja, así que se anima la imagen
+    const target =
+      getComputedStyle(quantumBox).display === "contents"
+        ? quantumImage
+        : quantumBox;
+
+    // Sin "fill": al terminar, la animación desaparece como en el original
+    target.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 750 });
     quantumObserver.disconnect();
   });
 
