@@ -235,13 +235,17 @@ document.addEventListener("DOMContentLoaded", () => {
 const hero = document.querySelector(".hero");
 
 if (hero) {
-  // Medido en ZeroTier: cuánto sube el fondo por cada px de (scroll + alto de ventana)
-  const FACTOR = 0.0571;
   let pendiente = false;
+  // Verdadero hasta el primer scroll
+  let recienCargada = true;
 
   function actualizarFondo() {
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const desplazamiento = 0.92 - (scrollY + innerHeight) * FACTOR;
+    // Ajustado con medidas de ZeroTier a 1920x911 y 1280x551
+    const factor = 267.3 / (innerHeight + 3767);
+    // Lo que ZeroTier sube de más al cargar
+    const extra = recienCargada ? 0.414 + innerHeight * 0.001228 : 0;
+    const desplazamiento = 0.92 - (scrollY + innerHeight) * factor - extra;
 
     hero.style.setProperty("--hero-parallax", `${desplazamiento / rem}rem`);
     pendiente = false;
@@ -253,6 +257,10 @@ if (hero) {
     requestAnimationFrame(actualizarFondo);
   }
 
+  // "once": se ejecuta solo con el primer scroll
+  window.addEventListener("scroll", () => (recienCargada = false), {
+    once: true,
+  });
   window.addEventListener("scroll", pedirActualizacion, { passive: true });
   window.addEventListener("resize", pedirActualizacion);
   actualizarFondo();
