@@ -1277,11 +1277,29 @@ body {
             rgba(104, 91, 199, 0.5),
             rgba(42, 210, 201, 0.5),
             rgba(104, 91, 199, 0.5));
+
+    background-size: 350% 350%;
+    background-position: 0% 50%;
+    animation: gradient 10s 0.25s infinite;
     backdrop-filter: blur(0.25rem);
     color: #fff;
     font-size: 0.75rem;
     font-weight: 700;
     line-height: 1.125rem;
+}
+
+@keyframes gradient {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
 .card__tag-highlight {
