@@ -3208,3 +3208,56 @@ section[id] {
         top: 0.004rem;
     }
 }
+
+/* ---------- FONDOS Y ANIMACIONES PROPIAS ---------- */
+
+/* Servicios: los brillos se mueven despacio */
+.featured__decoration::before {
+    inset: -5rem;
+    animation: flotar 12s ease-in-out infinite alternate;
+}
+
+/* Sobre mí: brillos morado y turquesa en movimiento */
+.innovation__animation::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(22rem 14rem at 35% 45%, rgba(104, 91, 199, 0.55), transparent 70%),
+        radial-gradient(18rem 12rem at 65% 60%, rgba(42, 210, 201, 0.3), transparent 70%);
+    animation: flotar 15s ease-in-out infinite alternate;
+}
+
+/* Sobre mí: cuadrícula tipo plano, en lugar de la imagen de fondo */
+.innovation__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-image:
+        linear-gradient(rgba(179, 173, 227, 0.2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(179, 173, 227, 0.2) 1px, transparent 1px);
+    background-size: 2rem 2rem;
+    -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent);
+    mask-image: radial-gradient(closest-side, #000 40%, transparent);
+    pointer-events: none;
+}
+
+@keyframes flotar {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+
+    to {
+        transform: translate(-4rem, 2rem) scale(1.15);
+    }
+}
+
+/* Respeta a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+
+    .featured__decoration::before,
+    .innovation__animation::before {
+        animation: none;
+    }
+}
