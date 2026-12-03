@@ -1,3 +1,8 @@
+/* ==========================================================
+   styles.css  |  Página personal de Leo
+   Paleta: fondo #161c24 · morado #685bc7 · dorado #ffb25b · turquesa #2ad2c9
+   ========================================================== */
+
 /* -------- ESTILOS GENERALES -------- */
 
 * {
@@ -9,6 +14,23 @@ body {
     font-family: "Lexend", sans-serif;
     background-color: #161c24;
     -webkit-font-smoothing: antialiased;
+}
+
+/* -------- NAVEGACIÓN SUAVE ENTRE SECCIONES -------- */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Deja espacio para que el menú fijo no tape el título de la sección */
+section[id] {
+    scroll-margin-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 }
 
 /* -------- ICONOS (fuente zt-icons) -------- */
@@ -246,32 +268,6 @@ body {
     color: #fff;
 }
 
-/* -------- BUSCADOR -------- */
-
-.header__search {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.375rem 0.75rem;
-    border: none;
-    border-radius: 0.5rem;
-    background: none;
-    color: #c4cdd5;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.header__search-icon {
-    width: 1.125rem;
-    font-size: 1.125rem;
-    line-height: 1.5rem;
-}
-
-.header__search:hover {
-    color: #fff;
-}
-
-
 /* -------- MENÚ PRINCIPAL -------- */
 
 .header__main-nav {
@@ -307,10 +303,20 @@ body {
     margin-bottom: 0.1875rem;
 }
 
-.header__logo {
-    width: 12.5rem;
-    height: auto;
-    display: block;
+.header__brand {
+    color: #fff;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+/* El punto lleva el degradado dorado y morado de la paleta */
+.header__brand-dot {
+    background-image: linear-gradient(-30deg, #ffb25b, #685bc7);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 /* -------- ENLACES PRINCIPALES -------- */
@@ -339,231 +345,9 @@ body {
     transition: all 0.3s ease;
 }
 
-.header__main-link span {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 1rem;
-    height: 1rem;
-    margin-left: 0.3125rem;
-    font-size: 1rem;
-    line-height: 1;
-}
-
 .header__main-link:hover {
     color: #fff;
     background-color: rgb(81, 90, 100);
-}
-
-/* -------- MENÚS DESPLEGABLES -------- */
-
-.header__main-nav {
-    position: relative;
-    /* el panel se ubica respecto al navbar */
-}
-
-.dropdown {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    display: flex;
-    gap: 0.5rem;
-    width: calc(100% - 1.5rem);
-    max-width: 80rem;
-    padding: 0.5rem;
-    border-radius: 12px;
-    background-color: #f4f6f8;
-    box-shadow: 0 0.5rem 1rem 0 rgba(22, 28, 36, 0.5);
-    transform: translateX(-50%);
-    visibility: hidden;
-    opacity: 0;
-}
-
-/* Puente invisible: evita que se cierre al bajar el mouse del enlace al panel */
-.dropdown::before {
-    content: "";
-    position: absolute;
-    bottom: 100%;
-    left: 0;
-    width: 100%;
-    height: 1.125rem;
-}
-
-.header__main-item--menu:hover .dropdown,
-.header__main-item--menu:has(:focus-visible) .dropdown {
-    visibility: visible;
-    opacity: 1;
-    animation: dropdown-fade 0.5s ease;
-}
-
-@keyframes dropdown-fade {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-.header__main-item--menu:hover>.header__main-link {
-    background-color: rgb(81, 90, 100);
-}
-
-.header__main-item--menu:hover>.header__main-link span {
-    transform: rotate(180deg);
-}
-
-.dropdown__column {
-    flex: 1 1 0;
-    min-width: 0;
-    padding: 1.5rem;
-    border: 1px solid #dfe3e8;
-    border-radius: 4px;
-    background-color: #fff;
-}
-
-.dropdown__column--wide {
-    flex: 0 0 calc((100% - 0.5rem) * 0.67);
-}
-
-.dropdown__title {
-    margin: 0;
-    color: #212b36;
-    font-size: 1.414rem;
-    font-weight: 700;
-    line-height: 1.838rem;
-}
-
-.dropdown__subtitle {
-    margin: 0 0 0.75rem;
-    color: #919eab;
-    font-size: 1rem;
-    line-height: 1.5rem;
-}
-
-.dropdown__list {
-    display: grid;
-    justify-items: start;
-    gap: 0.75rem 1.5rem;
-    margin: 0;
-    padding: 0.75rem 0 0;
-    border-top: 1px solid #dfe3e8;
-    list-style: none;
-}
-
-/* Industries: 12 enlaces en 2 columnas, se llenan de arriba hacia abajo */
-.dropdown--industries .dropdown__list {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: repeat(6, 1.5rem);
-    grid-auto-flow: column;
-}
-
-.dropdown__link {
-    display: flex;
-    gap: 0.5rem;
-    color: #454f5b;
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.5rem;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-.dropdown .zt {
-    display: block;
-    width: 1rem;
-    overflow: hidden;
-    font-size: 1rem;
-    line-height: 1.5rem;
-}
-
-.dropdown__all {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 2rem;
-    padding: 0.75rem 0;
-    color: #ffb25b;
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1rem;
-    text-decoration: none;
-}
-
-.dropdown__all .zt {
-    line-height: 1rem;
-}
-
-.dropdown__card {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    flex: 1 1 0;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: flex-start;
-    min-width: 0;
-    padding: 1.5rem;
-    border-radius: 4px;
-    background-position: center;
-    background-size: cover;
-    box-shadow: 0 0.125rem 0.75rem 0 rgba(22, 28, 36, 0.5);
-}
-
-.dropdown--resources .dropdown__card {
-    flex: 0 0 calc((100% - 1rem) * 0.3145);
-}
-
-.dropdown__card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background: linear-gradient(rgba(22, 28, 36, 0) 0%, #161c24 100%);
-}
-
-.dropdown__card--industries {
-    background-image: url("https://www.zerotier.com/wp-content/uploads/2026/01/Active-Security-Image-1-NOC-260113-DRAFT.jpg");
-}
-
-.dropdown__card--resources {
-    background-image: url("https://www.zerotier.com/wp-content/uploads/2026/06/SMCCTF-Customer-Story-Header-Image-260611v02-FINAL.jpg");
-}
-
-.dropdown__category {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    margin: 0 0 0.5rem;
-    color: #b3ade3;
-    font-size: 1rem;
-    line-height: 1.5rem;
-}
-
-.dropdown .dropdown__category .zt {
-    width: 0.75rem;
-    font-size: 0.75rem;
-}
-
-.dropdown__card-title {
-    margin: 0 0 1.5rem;
-    color: #fff;
-    font-size: 1.414rem;
-    font-weight: 700;
-    line-height: 1.838rem;
-}
-
-.dropdown__more {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    color: #ffb441;
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.5rem;
-    text-decoration: none;
 }
 
 /* -------- BOTONES DE ACCION -------- */
@@ -676,7 +460,7 @@ body {
     z-index: 0;
 }
 
-/* -------- IMAGEN DE FONDO DEL HERO -------- */
+/* -------- FONDO DEL HERO: brillos con la paleta -------- */
 .hero::before {
     content: "";
     position: absolute;
@@ -684,7 +468,11 @@ body {
     left: 0;
     width: 100%;
     height: 64.479rem;
-    background-image: url("https://www.zerotier.com/wp-content/uploads/2026/04/Home-Hero-BG.jpg");
+    background-image:
+        radial-gradient(40rem 28rem at 75% 18%, rgba(104, 91, 199, 0.55), transparent 70%),
+        radial-gradient(34rem 24rem at 15% 30%, rgba(255, 178, 91, 0.28), transparent 70%),
+        radial-gradient(30rem 22rem at 55% 45%, rgba(42, 210, 201, 0.18), transparent 70%);
+    background-color: #161c24;
     background-size: cover;
     background-position: 50% 0%;
     background-repeat: no-repeat;
@@ -693,7 +481,7 @@ body {
     pointer-events: none;
 }
 
-/* -------- DEGRADADO SOBRE LA IMAGEN -------- */
+/* -------- DEGRADADO SOBRE EL FONDO -------- */
 .hero::after {
     content: "";
     position: absolute;
@@ -707,14 +495,16 @@ body {
     pointer-events: none;
 }
 
-/* El degradado va en la misma capa que la imagen, como en el original */
+/* En escritorio el degradado oscuro va en la misma capa que los brillos */
 @media (min-width: 48rem) {
     .hero::before {
         background-image:
             linear-gradient(rgba(22, 28, 36, 0.67) 33%, rgb(22, 28, 36) 90%),
-            url("https://www.zerotier.com/wp-content/uploads/2026/04/Home-Hero-BG.jpg");
-        background-size: 100% 100%, cover;
-        background-position: 0% 0%, 50% 0%;
+            radial-gradient(40rem 28rem at 75% 18%, rgba(104, 91, 199, 0.55), transparent 70%),
+            radial-gradient(34rem 24rem at 15% 30%, rgba(255, 178, 91, 0.28), transparent 70%),
+            radial-gradient(30rem 22rem at 55% 45%, rgba(42, 210, 201, 0.18), transparent 70%);
+        background-size: 100% 100%;
+        background-position: 0% 0%;
         height: calc((100% + 8.5rem) * 1.4);
     }
 
@@ -828,21 +618,6 @@ body {
     z-index: 1;
 }
 
-/* -------- FONDO SVG DE TRUSTED -------- */
-
-.featured::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url("https://www.zerotier.com/wp-content/uploads/2026/05/Globe-Topology-260521v01-FINAL.svg");
-    background-size: 60% auto;
-    background-position: 45rem 15rem;
-    background-repeat: no-repeat;
-    z-index: 0;
-    pointer-events: none;
-}
-
-
 .featured__inner {
     position: relative;
     z-index: 2;
@@ -907,14 +682,9 @@ body {
     content: "";
     position: absolute;
     inset: 0;
-    background-image: url("https://www.zerotier.com/wp-content/uploads/2026/05/Education-Secure-BG-251023-DRAFT.png");
-    background-position: 50% 50%;
-    background-repeat: no-repeat;
-    background-size: auto;
-    opacity: 0.25;
-    transform: scale(1.5);
-    transform-origin: center;
-
+    background-image:
+        radial-gradient(30rem 18rem at 85% 0%, rgba(104, 91, 199, 0.5), transparent 70%),
+        radial-gradient(24rem 16rem at 0% 100%, rgba(255, 178, 91, 0.25), transparent 70%);
 }
 
 .featured__row {
@@ -1008,11 +778,12 @@ body {
     box-shadow: 0 0.125rem 0.75rem rgba(22, 28, 36, 0.5);
 }
 
-/* -------- IMAGEN Y EFECTOS -------- */
+/* -------- TARJETA PRINCIPAL: FONDO Y EFECTOS -------- */
 
 .card--blog {
     isolation: isolate;
-    background-image: url("https://www.zerotier.com/wp-content/uploads/2026/09/Finance-1_-Dont-Bank-on-Yesterdays-Encryption-Blog-Image-260917-FINAL.jpg");
+    background-color: #212b36;
+    background-image: linear-gradient(150deg, rgba(104, 91, 199, 0.6) 0%, rgba(42, 210, 201, 0.25) 100%);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -1021,14 +792,14 @@ body {
     transition: all 0.5s ease;
 }
 
-/* -------- ETIQUETA FEATURED BLOG -------- */
+/* -------- ETIQUETA DE LA TARJETA PRINCIPAL -------- */
 
 .card--blog .card__tag {
     top: 0.6875rem;
     right: 0.6875rem;
 }
 
-/* -------- DEGRADADO ORIGINAL -------- */
+/* -------- DEGRADADO PARA LEER EL TEXTO -------- */
 
 
 .card--blog::before {
@@ -1043,13 +814,13 @@ body {
 }
 
 
-/* -------- TARJETA PRESS RELEASE -------- */
+/* -------- TARJETA SECUNDARIA (GITHUB) -------- */
 
 .card--press {
     width: 100%;
     padding: 1.5rem;
     background-color: #161c24;
-    background-image: url("https://www.zerotier.com/wp-content/uploads/2026/11/Redapt-Partnership-Featured-Image-261104-FINAL.jpg");
+    background-image: linear-gradient(150deg, rgba(255, 178, 91, 0.4) 0%, rgba(104, 91, 199, 0.5) 100%);
     z-index: 2;
     overflow: visible;
 }
@@ -1109,7 +880,7 @@ body {
     min-height: 1.5rem;
 }
 
-/* -------- INTERACCIÓN TARJETA PRESS RELEASE -------- */
+/* -------- INTERACCIÓN TARJETA SECUNDARIA -------- */
 
 .featured__press-wrapper {
     position: relative;
@@ -1126,7 +897,7 @@ body {
         transform 0.4s ease;
 }
 
-/* -------- RESPLANDOR PRESS RELEASE -------- */
+/* -------- RESPLANDOR TARJETA SECUNDARIA -------- */
 
 .featured__press-wrapper::before {
     content: "";
@@ -1171,7 +942,7 @@ body {
     opacity: 0.5;
 }
 
-/* -------- TARJETA QUANTUM -------- */
+/* -------- TARJETA DE CONTACTO -------- */
 
 .card--quantum {
     width: 100%;
@@ -1224,13 +995,13 @@ body {
     transition: all 0.5s ease;
 }
 
-/* -------- INTERACCIÓN BOTÓN QUANTUM -------- */
+/* -------- INTERACCIÓN BOTÓN DE CONTACTO -------- */
 
 .quantum__button:hover {
     transform: translateY(-0.0625rem);
 }
 
-/* -------- RESPLANDOR HOVER BOTÓN QUANTUM -------- */
+/* -------- RESPLANDOR HOVER BOTÓN DE CONTACTO -------- */
 
 .quantum__button:hover::before,
 .quantum__button:hover::after {
@@ -1382,7 +1153,7 @@ body {
 }
 
 
-/* -------- TRUSTED SECTION -------- */
+/* -------- HERRAMIENTAS -------- */
 
 .trusted {
     width: 100%;
@@ -1393,9 +1164,7 @@ body {
 
 .trusted__content {
     width: 100%;
-    max-width: 50.627rem;
-    min-height: 29.697rem;
-    padding: 4.5rem 3rem;
+    padding: 3rem 3rem 4.5rem;
 }
 
 .trusted__label {
@@ -1428,7 +1197,7 @@ body {
 }
 
 
-/* -------- ANIMACIÓN DEL GLOBO -------- */
+/* -------- POSICIÓN DE LA SECCIÓN -------- */
 
 .trusted {
     position: relative;
@@ -1441,7 +1210,7 @@ body {
 }
 
 
-/* -------- FLECHA DE TRUSTED BY -------- */
+/* -------- FLECHA DE LA ETIQUETA -------- */
 
 .trusted__arrow {
     margin: 0.5rem 0 0 0.25rem;
@@ -1449,7 +1218,16 @@ body {
     vertical-align: top;
 }
 
-/* -------- DOS FILAS DE LOGOS -------- */
+/* Lista de herramientas (más adelante será un carrusel) */
+.trusted__tools {
+    margin: 1.5rem 0 0;
+    color: #454f5b;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.8;
+}
+
+/* -------- CARRUSEL DE HERRAMIENTAS -------- */
 
 .trusted__logos {
     width: 100%;
@@ -1504,7 +1282,7 @@ body {
 }
 
 
-/* Segunda fila: velocidad original de ZeroTier */
+/* Segunda fila (más lenta) */
 .trusted__logos-row:nth-child(2) .trusted__logos-track {
     animation-duration: 87.5s;
 }
@@ -1513,7 +1291,7 @@ body {
     display: contents;
 }
 
-/* -------- INNOVATION (ZEROTIER QUANTUM) -------- */
+/* -------- SOBRE MÍ -------- */
 
 .innovation {
     position: relative;
@@ -1683,7 +1461,7 @@ body {
     }
 }
 
-/* -------- ANIMACIÓN DE LOGOS -------- */
+/* -------- ANIMACIÓN DEL CARRUSEL -------- */
 
 @keyframes marquee-to-left {
     0% {
@@ -1747,11 +1525,6 @@ body {
     .header__main-list {
         flex-wrap: nowrap;
         flex-shrink: 0;
-    }
-
-    /* Evita duplicar el espacio de las flechas */
-    .header__main-link span {
-        margin-left: 0;
     }
 
     /* Permite comprimir el grupo de botones */
@@ -1824,7 +1597,7 @@ body {
 
 /* -------- HEADER RESPONSIVE -------- */
 
-/* Docs adicional: oculto en escritorio */
+/* GitHub y Correo adicionales: ocultos en escritorio */
 
 .header__item--mobile-docs,
 .header__item--mobile-support {
@@ -1853,9 +1626,8 @@ body {
     }
 
     /* Tamaño del logo */
-    .header__logo {
-        width: 9.375rem;
-        height: auto;
+    .header__brand {
+        font-size: 1.5rem;
     }
 
     /* Ocultar menú de escritorio */
@@ -1908,7 +1680,7 @@ body {
         display: none;
     }
 
-    /* Muestra Docs en el grupo derecho */
+    /* Muestra GitHub y Correo en el grupo derecho */
     .header__item--mobile-docs,
     .header__item--mobile-support {
         display: list-item;
@@ -1923,12 +1695,11 @@ body {
     }
 
     /* Elimina el padding de los enlaces */
-    .header__nav .header__search,
     .header__nav .header__link {
         padding: 0;
     }
 
-    /* Alinea Login hacia la derecha */
+    /* Alinea WhatsApp hacia la derecha */
     .header__nav>.header__list:last-child>.header__item:last-child {
         margin-left: auto;
     }
@@ -1938,10 +1709,6 @@ body {
 @media (max-width: 52.125rem) {
     .featured__panel {
         padding: 1.5rem;
-    }
-
-    .featured::before {
-        background-position: 0% 0;
     }
 }
 
@@ -2040,7 +1807,7 @@ body {
     }
 }
 
-/* -------- TRUSTED BY RESPONSIVE -------- */
+/* -------- HERRAMIENTAS: RESPONSIVE -------- */
 
 @media (max-width: 47.9375rem) {
     .featured {
@@ -2080,10 +1847,6 @@ body {
         flex-basis: calc(33.3333cqw - 1rem);
         height: 3.125rem;
         margin-right: 1rem;
-    }
-
-    .featured::before {
-        background-position: 25% 0;
     }
 }
 
@@ -2522,7 +2285,7 @@ body {
     min-height: 0;
 }
 
-/* Capa oscura sobre la foto */
+/* Capa oscura para leer el texto */
 .industries__card::before {
     content: "";
     position: absolute;
@@ -2531,16 +2294,17 @@ body {
     background-image: linear-gradient(180deg, rgba(22, 28, 36, 0) 0%, #161c24 100%);
 }
 
-.industries__card--defense {
-    background-image: url("https://www.zerotier.com/wp-content/uploads/2026/04/Preview-Defense.jpg");
+/* Fondos de las tarjetas (después se cambian por la foto de cada proyecto) */
+.industries__card--web {
+    background-image: linear-gradient(150deg, #342e64 0%, #161c24 100%);
 }
 
-.industries__card--manufacturing {
-    background-image: url("https://www.zerotier.com/wp-content/uploads/2026/04/Preview-Manufacturing.jpg");
+.industries__card--app {
+    background-image: linear-gradient(150deg, #80592e 0%, #161c24 100%);
 }
 
-.industries__card--government {
-    background-image: url("https://www.zerotier.com/wp-content/uploads/2026/04/Preview-Government.jpg");
+.industries__card--sistema {
+    background-image: linear-gradient(150deg, #156965 0%, #161c24 100%);
 }
 
 .industries__card-head {
@@ -2662,7 +2426,7 @@ body {
 
 /* ---------- FOOTER ---------- */
 .footer {
-    background: #161c24 url("https://www.zerotier.com/wp-content/uploads/2025/01/Footer-BG.jpg") center / cover no-repeat;
+    background-color: #161c24;
     line-height: 1.5;
 }
 
@@ -2697,7 +2461,7 @@ body {
     animation: gradient 20s ease 0.5s infinite;
 }
 
-/* Capa oscura sobre la foto */
+/* Degradado oscuro del footer */
 .footer__body {
     padding: 0 0.75rem;
     background-image: linear-gradient(#161c24 0%, rgba(22, 28, 36, 0.75) 100%);
@@ -2735,13 +2499,12 @@ body {
     gap: 1.5rem;
 }
 
-.footer__logo {
-    position: relative;
-    top: -0.0547rem;
-    display: block;
-    width: 11.25rem;
-    height: auto;
-    aspect-ratio: 180 / 43.125;
+.footer__brand-name {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
 }
 
 .footer .footer__slogan {
@@ -2761,13 +2524,6 @@ body {
     gap: 0.75rem;
 }
 
-.footer__certificate {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.25rem;
-}
-
 .footer__badge {
     display: flex;
     align-items: center;
@@ -2780,13 +2536,6 @@ body {
     font-size: 0.75rem;
     font-weight: 500;
     transition: border 0.3s;
-}
-
-.footer__certificate-link {
-    color: #c4cdd5;
-    font-size: 0.5625rem;
-    font-weight: 700;
-    line-height: 0.84375rem;
 }
 
 /* Redes sociales */
@@ -3044,18 +2793,13 @@ body {
 /* ---------- FOOTER: HOVER ---------- */
 .footer__link,
 .footer__legal-link,
-.footer__badge,
-.footer__certificate-link {
+.footer__badge {
     transition: color 0.3s, border-color 0.3s;
 }
 
 .footer__link:hover,
 .footer__legal-link:hover {
     color: #ffb441;
-}
-
-.footer__certificate-link:hover {
-    color: #ffb25b;
 }
 
 .footer__badge:hover {
@@ -3200,22 +2944,12 @@ body {
         margin-top: 0;
         font-size: 1rem;
     }
-
-    .footer__logo {
-        top: 0;
-    }
 }
 
 @media (min-width: 48rem) and (max-width: 63.9375rem) {
     .trusted__content {
         margin-inline: auto;
         text-align: center;
-    }
-}
-
-@media (min-width: 64rem) {
-    .trusted__content {
-        width: calc(66.864% - 0.868rem);
     }
 }
 
@@ -3298,7 +3032,6 @@ body {
     list-style: none;
 }
 
-.mobile-menu__nav-button,
 .mobile-menu__nav-link {
     display: flex;
     align-items: center;
@@ -3317,33 +3050,6 @@ body {
     cursor: pointer;
 }
 
-.mobile-menu__nav-button {
-    justify-content: flex-start;
-}
-
-.mobile-menu__nav-text {
-    display: inline-block;
-}
-
-.mobile-menu__nav-arrow {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    box-sizing: border-box;
-    width: 1.4375rem;
-    height: 2.0625rem;
-    padding: 0.625rem 0 0.625rem 0.625rem;
-    margin-block: -0.625rem;
-    flex-shrink: 0;
-}
-
-.mobile-menu__nav-arrow-icon {
-    display: block;
-    width: 0.8125rem;
-    font-size: 0.8125rem;
-    line-height: 1;
-}
-
 /* -------- BOTONES DEL MENÚ MÓVIL -------- */
 
 .mobile-menu__actions {
@@ -3354,14 +3060,14 @@ body {
     margin-top: 0.75rem;
 }
 
-/* Connect With Us */
+/* Contáctame */
 .mobile-menu__contact {
     width: 100%;
     min-height: 2.875rem;
     justify-content: center;
 }
 
-/* Start Free */
+/* Ver proyectos */
 .mobile-menu__start {
     min-height: 2.5rem;
     justify-content: center;
@@ -3437,7 +3143,7 @@ body {
     animation: mobile-menu-close 0.75s linear both;
 }
 
-/* Movimiento original de ZeroTier */
+/* Entrada del panel desde la derecha */
 @keyframes mobile-slide-in-right {
     0% {
         transform: translate3d(100%, 0, 0);
@@ -3449,7 +3155,7 @@ body {
     }
 }
 
-/* Fondo original durante el cierre */
+/* El fondo se mantiene hasta que termina el cierre */
 @keyframes mobile-menu-close {
     0% {
         opacity: 1;

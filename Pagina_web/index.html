@@ -1,5 +1,3 @@
-Index
-· HTML
 <!DOCTYPE html>
 <html lang="es">
 
@@ -71,11 +69,9 @@ Index
 
         <nav class="header__main-nav">
 
-            <!-- Logotipo -->
-            <!-- PENDIENTE (paso de imágenes): reemplazar por tu propio logo -->
-            <a href="#" class="header__logo-link">
-                <img src="https://www.zerotier.com/wp-content/uploads/2025/10/ZeroTier-Gold-and-Black-Logo-Filled-Inverted.svg"
-                    alt="Leo" class="header__logo">
+            <!-- Logotipo (texto) -->
+            <a href="#" class="header__logo-link" aria-label="Leo, inicio">
+                <span class="header__brand">Leo<span class="header__brand-dot">.</span></span>
             </a>
 
             <!-- Enlaces principales -->
@@ -460,10 +456,9 @@ Index
                     aparecerá en esta sección con fotos y detalles.</p>
             </div>
 
-            <!-- PENDIENTE (paso de proyectos): estas tarjetas usan fotos de la copia;
-                 más adelante se leerán de proyectos.json -->
+            <!-- PENDIENTE (paso de proyectos): más adelante estas tarjetas se leerán de proyectos.json -->
             <div class="industries__cards">
-                <a href="#contacto" class="industries__card industries__card--defense">
+                <a href="#contacto" class="industries__card industries__card--web">
                     <div class="industries__card-head">
                         <h3 class="industries__card-title">Página web</h3>
                         <span class="zt zt-arrow-right-alt industries__card-arrow" aria-hidden="true"></span>
@@ -472,7 +467,7 @@ Index
                     </p>
                 </a>
 
-                <a href="#contacto" class="industries__card industries__card--manufacturing">
+                <a href="#contacto" class="industries__card industries__card--app">
                     <div class="industries__card-head">
                         <h3 class="industries__card-title">Aplicación</h3>
                         <span class="zt zt-arrow-right-alt industries__card-arrow" aria-hidden="true"></span>
@@ -481,7 +476,7 @@ Index
                     </p>
                 </a>
 
-                <a href="#contacto" class="industries__card industries__card--government">
+                <a href="#contacto" class="industries__card industries__card--sistema">
                     <div class="industries__card-head">
                         <h3 class="industries__card-title">Sistema a medida</h3>
                         <span class="zt zt-arrow-right-alt industries__card-arrow" aria-hidden="true"></span>
@@ -533,10 +528,7 @@ Index
                 <div class="footer__row">
                     <div class="footer__brand">
                         <div class="footer__intro">
-                            <!-- PENDIENTE (paso de imágenes): reemplazar por tu propio logo -->
-                            <img class="footer__logo"
-                                src="https://www.zerotier.com/wp-content/uploads/2026/09/ZeroTier-Gold-and-Black-Logo-Filled-Inverted.svg"
-                                alt="Leo">
+                            <p class="footer__brand-name">Leo<span class="header__brand-dot">.</span></p>
                             <p class="footer__slogan">Desarrollo de sistemas<br>a medida</p>
                             <ul class="footer__badges">
                                 <li><span class="footer__badge">Costa Rica</span></li>
