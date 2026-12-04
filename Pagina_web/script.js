@@ -170,12 +170,6 @@ jumpTo(1);
 activate();
 scheduleNext();
 
-document.addEventListener("DOMContentLoaded", () => {
-  if (window.UnicornStudio) {
-    UnicornStudio.init();
-  }
-});
-
 /* -------- NAVBAR FIJO AL HACER SCROLL -------- */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -241,9 +235,9 @@ if (hero) {
 
   function actualizarFondo() {
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    // Ajustado con medidas de ZeroTier a 1920x911 y 1280x551
+    // El fondo se desplaza según el alto de la ventana
     const factor = 267.3 / (innerHeight + 3767);
-    // Lo que ZeroTier sube de más al cargar
+    // Ajuste extra al cargar
     const extra = recienCargada ? 0.414 + innerHeight * 0.001228 : 0;
     const desplazamiento = 0.92 - (scrollY + innerHeight) * factor - extra;
 
@@ -265,78 +259,6 @@ if (hero) {
   window.addEventListener("resize", pedirActualizacion);
   actualizarFondo();
 }
-
-/* -------- LOGOS TRUSTED BY -------- */
-
-document.addEventListener("DOMContentLoaded", () => {
-  const tracks = document.querySelectorAll(".trusted__logos-track");
-
-  if (tracks.length !== 2) return;
-
-  const base = "https://www.zerotier.com/wp-content/uploads/2026/09/";
-
-  const logos = [
-    ["Thales", "Customer-Logo-Thales-260902v01-DRAFT.png"],
-    ["Microsoft", "Customer-Logo-Microsoft-260902v01-DRAFT.png"],
-    ["Volvo", "Customer-Logo-Volvo-260902v01-DRAFT.png"],
-    ["TD Synnex", "Customer-Logo-TD-SYNNEX-260902v01-DRAFT.png"],
-    ["Astrion", "Customer-Logo-Astrion-260902v01-DRAFT.png"],
-    ["Leidos", "Customer-Logo-Leidos-260902v01-DRAFT.png"],
-    ["Superbet", "Customer-Logo-Superbet-260902v01-DRAFT.png"],
-    ["MikroTik", "Customer-Logo-Mikrotik-260902v01-DRAFT.png"],
-    ["Advantech", "Customer-Logo-Advantech-260902v01-DRAFT.png"],
-    ["Keysight", "Customer-Logo-KEYSIGHT-260902v01-DRAFT.png"],
-    ["Metropolis", "Customer-Logo-Metropol-260902v01-DRAFT.png"],
-    ["Mateco", "Customer-Logo-Mateco-260902v01-DRAFT.png"],
-    ["Forest Rock", "Customer-Logo-ForestRock-260902v01-DRAFT.png"],
-    ["NTT Data", "Customer-Logo-NTT-Data-260902v01-DRAFT.png"],
-    ["EMCOR Group", "Customer-Logo-EMCOR-Group-260902v01-DRAFT.png"],
-    ["CEF", "Customer-Logo-CEF-260902v01-DRAFT.png"],
-    ["BTG Pactual", "Customer-Logo-BTG-Pactual-260902v01-DRAFT.png"],
-    ["Ahorramas", "Customer-Logo-AhorraMas-260902v01-DRAFT.png"],
-    ["Mediapro", "Customer-Logo-Mediapro-260902v01-DRAFT.png"],
-    ["Wilson Group", "Customer-Logo-Wilson-Group-260902v01-DRAFT.png"],
-    ["Teltonika", "Customer-Logo-TELTONIKA-260902v01-DRAFT.png"],
-    ["U.S. Army", "Customer-US-Army-260925v01-DRAFT.png"],
-    ["U.S. Air Force", "Customer-US-Air-Force-260925v01-DRAFT.png"],
-    ["In-Q-Tel", "Customer-In-Q-Tel-260925v01-DRAFT.png"],
-    ["U.S. Navy", "Customer-US-Navy-260925v01-DRAFT.png"],
-    [
-      "U.S. Department of Homeland Security",
-      "Customer-Department-of-Homeland-Security-260925v01-DRAFT.png",
-    ],
-  ];
-
-  // Separamos los logos en dos filas
-  const grupos = [logos.slice(0, 21), logos.slice(21)];
-
-  tracks.forEach((track, indice) => {
-    const fragmento = document.createDocumentFragment();
-
-    // Repetimos los logos 4 veces para el carrusel
-    for (let copia = 0; copia < 4; copia++) {
-      grupos[indice].forEach(([nombre, archivo]) => {
-        const holder = document.createElement("div");
-        holder.className = "trusted__logo-holder";
-
-        const img = document.createElement("img");
-        img.className = "trusted__logo";
-        img.src = base + archivo;
-        img.alt = copia === 0 ? nombre : "";
-        img.decoding = "async";
-
-        if (copia > 0) {
-          holder.setAttribute("aria-hidden", "true");
-        }
-
-        holder.appendChild(img);
-        fragmento.appendChild(holder);
-      });
-    }
-
-    track.replaceChildren(fragmento);
-  });
-});
 
 /* -------- MENÚ LATERAL MÓVIL -------- */
 
@@ -423,6 +345,10 @@ document.addEventListener("DOMContentLoaded", () => {
   botonAbrir.addEventListener("click", abrirMenu);
   botonCerrar.addEventListener("click", cerrarMenu);
   fondoOscuro.addEventListener("click", cerrarMenu);
+  // Al tocar un enlace del menú, se cierra para ver la sección
+  menu.querySelectorAll("a").forEach((enlace) => {
+    enlace.addEventListener("click", cerrarMenu);
+  });
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !menu.hidden) {
@@ -430,142 +356,65 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
-/* -------- PARALLAX DEL FONDO DE BENEFITS -------- */
+/* -------- PARTÍCULAS DEL INICIO -------- */
 
-document.addEventListener("DOMContentLoaded", () => {
-  const seccion = document.querySelector(".benefits__media");
-  const fondo = document.querySelector(".benefits__bg");
+const lienzo = document.querySelector(".hero__particles");
 
-  if (!seccion || !fondo) return;
+if (lienzo) {
+  const ctx = lienzo.getContext("2d");
+  const colores = ["#685bc7", "#2ad2c9", "#ffb25b"];
+  const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let puntos = [];
 
-  // Medido en ZeroTier: el fondo se mueve de -100px a +100px
-  const RECORRIDO = 100;
-  let pendiente = false;
-
-  function actualizarFondo() {
-    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const { top, height } = seccion.getBoundingClientRect();
-
-    // 0 = la sección empieza a entrar por abajo; 1 = termina de salir por arriba
-    const progreso = Math.min(
-      1,
-      Math.max(0, (innerHeight - top) / (innerHeight + height)),
-    );
-    const desplazamiento = -RECORRIDO + progreso * RECORRIDO * 2;
-
-    fondo.style.setProperty(
-      "--benefits-parallax",
-      `${desplazamiento / rem}rem`,
-    );
-    pendiente = false;
+  function preparar() {
+    lienzo.width = lienzo.offsetWidth;
+    lienzo.height = lienzo.offsetHeight;
+    // Menos puntos en pantallas pequeñas
+    const cantidad = Math.min(90, Math.floor(lienzo.width / 16));
+    puntos = Array.from({ length: cantidad }, (_, i) => ({
+      x: Math.random() * lienzo.width,
+      y: Math.random() * lienzo.height,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      color: colores[i % colores.length],
+    }));
   }
 
-  function pedirActualizacion() {
-    if (pendiente) return;
-    pendiente = true;
-    requestAnimationFrame(actualizarFondo);
+  function dibujar() {
+    ctx.clearRect(0, 0, lienzo.width, lienzo.height);
+
+    puntos.forEach((p, i) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > lienzo.width) p.vx *= -1;
+      if (p.y < 0 || p.y > lienzo.height) p.vy *= -1;
+
+      // Líneas entre puntos cercanos
+      puntos.slice(i + 1).forEach((q) => {
+        const distancia = Math.hypot(p.x - q.x, p.y - q.y);
+        if (distancia > 120) return;
+        ctx.globalAlpha = (1 - distancia / 120) * 0.35;
+        ctx.strokeStyle = "#b3ade3";
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(q.x, q.y);
+        ctx.stroke();
+      });
+
+      ctx.globalAlpha = 0.8;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    if (!quieto) requestAnimationFrame(dibujar);
   }
 
-  window.addEventListener("scroll", pedirActualizacion, { passive: true });
-  window.addEventListener("resize", pedirActualizacion);
-  actualizarFondo();
-});
-
-/* -------- ACORDEÓN Y CAMBIO DE IMÁGENES DE BENEFITS -------- */
-
-document.addEventListener("DOMContentLoaded", () => {
-  const items = [...document.querySelectorAll(".accordion__item")];
-  const slides = [...document.querySelectorAll(".benefits__slide")];
-
-  if (!items.length || items.length !== slides.length) return;
-
-  // Medido en ZeroTier: el contenido se desliza en 400 ms con la curva "swing" de jQuery
-  const DURACION = 400;
-  const CURVA = "cubic-bezier(0.37, 0, 0.63, 1)";
-
-  const animaciones = new WeakMap();
-
-  // Desliza el contenido de un ítem hacia abajo (abrir) o hacia arriba (cerrar)
-  function deslizar(contenido, abrir) {
-    animaciones.get(contenido)?.cancel();
-
-    // Se muestra primero para poder medir su altura real
-    contenido.style.display = "block";
-    const { paddingTop, paddingBottom } = getComputedStyle(contenido);
-    const abierto = {
-      height: `${contenido.offsetHeight}px`,
-      paddingTop,
-      paddingBottom,
-    };
-    const cerrado = { height: "0px", paddingTop: "0px", paddingBottom: "0px" };
-
-    const animacion = contenido.animate(
-      abrir ? [cerrado, abierto] : [abierto, cerrado],
-      { duration: DURACION, easing: CURVA, fill: "forwards" },
-    );
-    animaciones.set(contenido, animacion);
-
-    animacion.onfinish = () => {
-      contenido.style.display = "";
-      animacion.cancel();
-      animaciones.delete(contenido);
-    };
-  }
-
-  function cambiarItem(nuevo) {
-    const actual = items.find((item) => item.classList.contains("is-active"));
-
-    // Clic en el ítem que ya está abierto: no hace nada (pendiente de confirmar)
-    if (nuevo === actual) return;
-
-    if (actual) {
-      actual.classList.remove("is-active");
-      actual
-        .querySelector(".accordion__trigger")
-        .setAttribute("aria-expanded", "false");
-      deslizar(actual.querySelector(".accordion__content"), false);
-    }
-
-    nuevo.classList.add("is-active");
-    nuevo
-      .querySelector(".accordion__trigger")
-      .setAttribute("aria-expanded", "true");
-    deslizar(nuevo.querySelector(".accordion__content"), true);
-
-    // La imagen que corresponde al ítem abierto (el fundido lo hace el CSS)
-    const posicion = items.indexOf(nuevo);
-    slides.forEach((imagen, i) =>
-      imagen.classList.toggle("is-active", i === posicion),
-    );
-  }
-
-  items.forEach((item) => {
-    item
-      .querySelector(".accordion__trigger")
-      .addEventListener("click", () => cambiarItem(item));
+  preparar();
+  dibujar();
+  window.addEventListener("resize", () => {
+    preparar();
+    if (quieto) dibujar();
   });
-});
-
-// -------- APARICIÓN DE LA IMAGEN DE QUANTUM --------
-
-const quantumImage = document.querySelector(".innovation__stack");
-
-if (quantumImage) {
-  const quantumBox = quantumImage.parentElement;
-
-  const quantumObserver = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-
-    // En móvil el contenedor no se dibuja, así que se anima la imagen
-    const target =
-      getComputedStyle(quantumBox).display === "contents"
-        ? quantumImage
-        : quantumBox;
-
-    // Sin "fill": al terminar, la animación desaparece como en el original
-    target.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 750 });
-    quantumObserver.disconnect();
-  });
-
-  quantumObserver.observe(quantumImage);
 }
