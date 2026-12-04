@@ -1776,3 +1776,89 @@ section[id] {
     display: flex;
     align-items: center;
 }
+
+/* ---------- SOBRE MÍ: BARRAS BAJO LA FOTO ---------- */
+.about__media {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.about__eq {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.375rem;
+    height: 2.5rem;
+}
+
+.about__eq span {
+    width: 0.5625rem;
+    height: 100%;
+    border-radius: 0.1875rem;
+    background-color: #39ff88;
+    transform-origin: bottom;
+    animation: barras 0.8s ease-in-out infinite alternate;
+}
+
+.about__eq span:nth-child(4n + 2) {
+    background-color: #2ee6d6;
+}
+
+.about__eq span:nth-child(4n + 3) {
+    background-color: #4d7cff;
+}
+
+.about__eq span:nth-child(4n) {
+    background-color: #9b5cff;
+}
+
+/* Cada barra empieza en un momento distinto */
+.about__eq span:nth-child(2) {
+    animation-delay: -0.5s;
+}
+
+.about__eq span:nth-child(3) {
+    animation-delay: -0.2s;
+}
+
+.about__eq span:nth-child(4) {
+    animation-delay: -0.7s;
+}
+
+.about__eq span:nth-child(5) {
+    animation-delay: -0.4s;
+}
+
+.about__eq span:nth-child(6) {
+    animation-delay: -0.1s;
+}
+
+.about__eq span:nth-child(7) {
+    animation-delay: -0.6s;
+}
+
+.about__eq span:nth-child(8) {
+    animation-delay: -0.3s;
+}
+
+.about__eq span:nth-child(9) {
+    animation-delay: -0.75s;
+}
+
+@keyframes barras {
+    from {
+        transform: scaleY(0.2);
+    }
+
+    to {
+        transform: scaleY(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about__eq span {
+        animation: none;
+        transform: scaleY(0.6);
+    }
+}
