@@ -33,166 +33,59 @@ section[id] {
     }
 }
 
-/* -------- ICONOS (fuente zt-icons) -------- */
-
-@font-face {
-    font-family: "zt-icons";
-    src: url("fonts/zt-icons-fuente.woff") format("woff");
-}
-
-/* Va al inicio para que cada componente pueda cambiar tamaño o display */
+/* -------- ICONOS (Material Symbols) -------- */
 .zt {
     display: inline-block;
     flex-shrink: 0;
-    font-family: "zt-icons";
+    font-family: "Material Symbols Rounded";
     font-size: 1rem;
     font-style: normal;
     font-weight: 400;
     line-height: 1;
-}
-
-.zt-animated-images::before {
-    content: "\e803";
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    font-feature-settings: "liga";
 }
 
 .zt-arrow-drop-down::before {
-    content: "\e808";
+    content: "arrow_drop_down";
 }
 
 .zt-arrow-drop-up::before {
-    content: "\e809";
+    content: "arrow_drop_up";
 }
 
 .zt-arrow-right-alt::before {
-    content: "\e80c";
-}
-
-.zt-biotech::before {
-    content: "\e814";
-}
-
-.zt-castle::before {
-    content: "\e816";
-}
-
-.zt-code-xml::before {
-    content: "\e835";
-}
-
-.zt-concierge::before {
-    content: "\e82f";
-}
-
-.zt-connect-without-contact::before {
-    content: "\e832";
-}
-
-.zt-devices-other::before {
-    content: "\e821";
-}
-
-.zt-dictionary::before {
-    content: "\e822";
-}
-
-.zt-directions-car::before {
-    content: "\e823";
-}
-
-.zt-download::before {
-    content: "\e824";
-}
-
-.zt-folder-info::before {
-    content: "\e82c";
-}
-
-.zt-format-paragraph::before {
-    content: "\e82e";
+    content: "arrow_right_alt";
 }
 
 .zt-forum::before {
-    content: "\e838";
-}
-
-.zt-home-work::before {
-    content: "\e83b";
-}
-
-.zt-host::before {
-    content: "\e833";
+    content: "forum";
 }
 
 .zt-keyboard-double-arrow-right::before {
-    content: "\e846";
-}
-
-.zt-live-help::before {
-    content: "\e847";
-}
-
-.zt-live-tv::before {
-    content: "\e84a";
+    content: "keyboard_double_arrow_right";
 }
 
 .zt-menu::before {
-    content: "\e854";
-}
-
-.zt-network-node::before {
-    content: "\e85e";
-}
-
-.zt-newspaper::before {
-    content: "\e857";
-}
-
-.zt-orbit::before {
-    content: "\e85b";
-}
-
-.zt-precision-manufacturing::before {
-    content: "\e85d";
+    content: "menu";
 }
 
 .zt-rocket-launch::before {
-    content: "\e868";
-}
-
-.zt-savings::before {
-    content: "\e86c";
+    content: "rocket_launch";
 }
 
 .zt-school::before {
-    content: "\e86d";
-}
-
-.zt-search::before {
-    content: "\e86e";
+    content: "school";
 }
 
 .zt-shield-lock::before {
-    content: "\e871";
-}
-
-.zt-stacks::before {
-    content: "\e878";
-}
-
-.zt-stethoscope::before {
-    content: "\e879";
-}
-
-.zt-terminal::before {
-    content: "\e87f";
+    content: "shield_lock";
 }
 
 .zt-terminal-2::before {
-    content: "\e87e";
-}
-
-.zt-things-to-do::before {
-    content: "\e881";
+    content: "terminal";
 }
 
 /* -------- HEADER -------- */
@@ -3260,4 +3153,27 @@ section[id] {
     .innovation__animation::before {
         animation: none;
     }
+}
+
+/* Virtudes: gráficos propios */
+.benefits__media {
+    display: flex;
+    align-items: center;
+}
+
+.benefits__slides {
+    width: 100%;
+}
+
+.benefits__art {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    border-radius: 24px;
+    background: linear-gradient(150deg, #685bc7, #161c24);
+    color: #ffb25b;
+}
+
+.benefits__art .zt {
+    font-size: 8rem;
 }
