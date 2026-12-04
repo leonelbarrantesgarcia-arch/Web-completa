@@ -1758,3 +1758,21 @@ section[id] {
 .mobile-menu__start {
     color: #0f7a45;
 }
+
+/* ---------- LOGO: CUADRO NEÓN ---------- */
+.logo-mark {
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-right: 0.625rem;
+    filter: drop-shadow(0 0 0.3rem rgba(57, 255, 136, 0.55));
+    transition: filter 0.3s;
+}
+
+.header__logo-link:hover .logo-mark {
+    filter: drop-shadow(0 0 0.7rem rgba(57, 255, 136, 0.9));
+}
+
+.footer__brand-name {
+    display: flex;
+    align-items: center;
+}
