@@ -24,8 +24,6 @@
     <link rel="stylesheet" href="styles.css">
     <!-- Scripts -->
     <script src="script.js" defer></script>
-    <script
-        src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.1.6/dist/unicornStudio.umd.js"></script>
 </head>
 
 <body>
@@ -78,13 +76,13 @@
             <!-- Enlaces principales -->
             <ul class="header__main-list">
                 <li class="header__main-item">
+                    <a href="#sobre-mi" class="header__main-link">Sobre mí</a>
+                </li>
+                <li class="header__main-item">
                     <a href="#servicios" class="header__main-link">Servicios</a>
                 </li>
                 <li class="header__main-item">
                     <a href="#herramientas" class="header__main-link">Herramientas</a>
-                </li>
-                <li class="header__main-item">
-                    <a href="#sobre-mi" class="header__main-link">Sobre mí</a>
                 </li>
                 <li class="header__main-item">
                     <a href="#virtudes" class="header__main-link">Virtudes</a>
@@ -97,9 +95,9 @@
             <!-- Botones de acción -->
             <div class="header__actions">
 
-                <a href="#proyectos" class="header__start">
+                <a href="#sobre-mi" class="header__start">
                     <span class="zt zt-rocket-launch" aria-hidden="true"></span>
-                    Ver proyectos
+                    Conóceme
                 </a>
 
                 <a href="#contacto" class="header__contact">
@@ -144,13 +142,13 @@
                 <nav class="mobile-menu__nav" aria-label="Navegación móvil">
                     <ul class="mobile-menu__list">
                         <li class="mobile-menu__item">
+                            <a class="mobile-menu__nav-link" href="#sobre-mi">Sobre mí</a>
+                        </li>
+                        <li class="mobile-menu__item">
                             <a class="mobile-menu__nav-link" href="#servicios">Servicios</a>
                         </li>
                         <li class="mobile-menu__item">
                             <a class="mobile-menu__nav-link" href="#herramientas">Herramientas</a>
-                        </li>
-                        <li class="mobile-menu__item">
-                            <a class="mobile-menu__nav-link" href="#sobre-mi">Sobre mí</a>
                         </li>
                         <li class="mobile-menu__item">
                             <a class="mobile-menu__nav-link" href="#virtudes">Virtudes</a>
@@ -170,10 +168,10 @@
                         Contáctame
                     </a>
 
-                    <a href="#proyectos" class="header__start mobile-menu__start">
+                    <a href="#sobre-mi" class="header__start mobile-menu__start">
 
                         <span class="zt zt-rocket-launch" aria-hidden="true"></span>
-                        Ver proyectos
+                        Conóceme
                     </a>
 
                 </div>
@@ -184,6 +182,7 @@
 
     <!-- ===== INICIO ===== -->
     <main class="hero">
+        <canvas class="hero__particles" aria-hidden="true"></canvas>
         <div class="hero__container">
             <div class="hero__slides">
                 <div class="hero__track">
@@ -216,260 +215,104 @@
         </div>
     </main>
 
-    <!-- ===== SERVICIOS + HERRAMIENTAS ===== -->
-    <section class="featured" id="servicios">
-        <div class="featured__inner">
-            <div class="featured__panel">
-                <div class="featured__decoration" aria-hidden="true"></div>
-                <div class="featured__row">
-                    <div class="featured__blog-wrapper">
-                        <article class="card card--blog">
-                            <span class="card__tag"><span class="card__tag-highlight">Servicios</span></span>
-                            <div class="card__content">
-                                <div class="card__heading-group">
-                                    <p class="card__category">
-                                        Lo que hago
-                                        <span class="zt zt-keyboard-double-arrow-right card__chevron"
-                                            aria-hidden="true"></span>
-                                    </p>
-                                    <h3 class="card__title">Páginas web, apps y sistemas a la medida</h3>
-                                </div>
-                                <p class="card__text">Desde una página de presentación hasta un sistema de gestión
-                                    completo: lo diseño y lo construyo según lo que tu negocio necesita.</p>
-                                <a href="#contacto" class="card__more">
-                                    Hablemos
-                                    <span class="zt zt-arrow-right-alt card__arrow" aria-hidden="true"></span>
-                                </a>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="featured__side">
-                        <div class="featured__press-wrapper">
-                            <article class="card card--press">
-                                <span class="card__tag"><span class="card__tag-highlight">GitHub</span></span>
-                                <div class="card__content">
-                                    <p class="card__category">
-                                        Mi código
-                                        <span class="zt zt-keyboard-double-arrow-right card__chevron"
-                                            aria-hidden="true"></span>
-                                    </p>
-
-                                    <h3 class="card__title">
-                                        Mira en qué estoy trabajando
-                                    </h3>
-
-                                    <a href="https://github.com/leonelbarrantesgarcia-arch" class="card__more"
-                                        target="_blank" rel="noopener">
-                                        Ver mi GitHub
-                                        <span class="zt zt-arrow-right-alt card__arrow" aria-hidden="true"></span>
-                                    </a>
-                                </div>
-                            </article>
-                        </div>
-                        <article class="card card--quantum">
-                            <h2 class="quantum__title">
-                                ¿Tienes una idea en mente?
-                            </h2>
-
-                            <a href="https://wa.me/50661186546?text=Hola%20Leo%2C%20vi%20tu%20p%C3%A1gina%20y%20me%20gustar%C3%ADa%20hablar%20de%20un%20proyecto."
-                                class="quantum__button" target="_blank" rel="noopener">
-                                Escríbeme por WhatsApp
-                            </a>
-                        </article>
-                    </div>
-
-                </div>
+    <!-- ===== SOBRE MÍ ===== -->
+    <section class="about section" id="sobre-mi">
+        <div class="about__glow" aria-hidden="true"></div>
+        <div class="section__inner about__inner">
+            <!-- Cuando tengas tu foto, cambia este div por:
+                 <img class="about__photo" src="img/leo.jpg" alt="Foto de Leo"> -->
+            <div class="about__photo" aria-hidden="true">L</div>
+            <div>
+                <p class="section__label">Sobre mí</p>
+                <h2 class="section__title">Hola, soy Leo</h2>
+                <p class="about__subtitle">Leonel Barrantes García · Ingeniero en sistemas computacionales,
+                    Universidad Latina, 2025</p>
+                <p class="section__text">Vivo en Costa Rica y me dedico al desarrollo de sistemas a medida: páginas
+                    web, aplicaciones y todo lo que tu negocio necesite para funcionar mejor.</p>
+                <p class="section__text">Trabajo con JavaScript, Node.js, PHP, C# y C++, y sigo aprendiendo y
+                    construyendo de forma constante.</p>
+                <a href="https://github.com/leonelbarrantesgarcia-arch" class="button" target="_blank" rel="noopener">
+                    <span class="zt zt-terminal-2" aria-hidden="true"></span> Ver mi GitHub
+                </a>
             </div>
         </div>
-        <section class="trusted" id="herramientas">
-            <div class="trusted__content">
-                <h3 class="trusted__label">Mi stack<span class="zt zt-keyboard-double-arrow-right trusted__arrow"
-                        aria-hidden="true"></span></h3>
-                <h2 class="trusted__title">
-                    Las herramientas con las que
-                    <span class="trusted__gradient">construyo</span>
-                </h2>
-                <!-- PENDIENTE (paso de herramientas): aquí irá un carrusel; por ahora, una lista simple -->
-                <p class="trusted__tools">JavaScript · HTML5 · CSS3 · Node.js · PHP · C# · C++ · Git · GitHub ·
-                    Firebase · Visual Studio Code</p>
-            </div>
-        </section>
     </section>
 
-    <!-- ===== SOBRE MÍ ===== -->
-    <section class="innovation" id="sobre-mi">
-        <div class="innovation__container">
-            <div class="innovation__row">
-                <div class="innovation__media">
-                    <div class="innovation__stack-box">
-                        <img class="innovation__stack"
-                            src="https://www.zerotier.com/wp-content/uploads/2026/04/ZTQ-Platform-Stack-Dark-BG-260325-DRAFT.png"
-                            alt="">
-                    </div>
-                </div>
-
-                <div class="innovation__panel">
-                    <div class="innovation__heading">
-                        <div class="innovation__label-row">
-                            <h3 class="innovation__label">Sobre mí</h3>
-                            <span class="zt zt-keyboard-double-arrow-right innovation__arrow" aria-hidden="true"></span>
-                        </div>
-                        <h2 class="innovation__title">Leonel Barrantes García</h2>
-                    </div>
-
-                    <p class="innovation__subtitle">Ingeniero en sistemas computacionales · Universidad Latina, 2025
-                    </p>
-
-                    <div class="innovation__text">
-                        <p>Soy Leo, de Costa Rica. Me dedico al desarrollo de sistemas a medida: páginas web,
-                            aplicaciones y todo lo que tu negocio necesite para funcionar mejor.</p>
-                        <p>Trabajo con JavaScript, Node.js, PHP, C# y C++, y sigo aprendiendo y construyendo de forma
-                            constante. Cada proyecto que termino lo iré publicando aquí.</p>
-                    </div>
-
-                    <a href="https://github.com/leonelbarrantesgarcia-arch" class="innovation__button" target="_blank"
-                        rel="noopener">
-                        <span class="zt zt-terminal-2" aria-hidden="true"></span>
-                        Ver mi GitHub
-                    </a>
-                </div>
+    <!-- ===== SERVICIOS ===== -->
+    <section class="section section--soft" id="servicios">
+        <div class="section__inner">
+            <p class="section__label">Servicios</p>
+            <h2 class="section__title">Lo que puedo hacer por ti</h2>
+            <div class="grid">
+                <article class="box">
+                    <span class="zt zt-web box__icon" aria-hidden="true"></span>
+                    <h3 class="box__title">Páginas web</h3>
+                    <p class="box__text">Para presentar tu negocio y que tus clientes te encuentren.</p>
+                </article>
+                <article class="box">
+                    <span class="zt zt-app box__icon" aria-hidden="true"></span>
+                    <h3 class="box__title">Aplicaciones</h3>
+                    <p class="box__text">Pensadas para las tareas que tú y tus clientes hacen a diario.</p>
+                </article>
+                <article class="box">
+                    <span class="zt zt-system box__icon" aria-hidden="true"></span>
+                    <h3 class="box__title">Sistemas a medida</h3>
+                    <p class="box__text">Para ordenar y gestionar tu negocio según como trabajas.</p>
+                </article>
+            </div>
+            <div class="tools" id="herramientas">
+                <h3 class="tools__title">Mis herramientas</h3>
+                <ul class="tools__list">
+                    <li>JavaScript</li>
+                    <li>HTML5</li>
+                    <li>CSS3</li>
+                    <li>Node.js</li>
+                    <li>PHP</li>
+                    <li>C#</li>
+                    <li>C++</li>
+                    <li>Git</li>
+                    <li>GitHub</li>
+                    <li>Firebase</li>
+                    <li>Visual Studio Code</li>
+                </ul>
             </div>
         </div>
-        <div class="innovation__animation" aria-hidden="true"></div>
     </section>
 
     <!-- ===== VIRTUDES ===== -->
-    <section class="benefits" id="virtudes">
-        <div class="benefits__container">
-            <div class="benefits__row">
-                <div class="benefits__content">
-                    <div class="benefits__heading">
-                        <div class="benefits__label-row">
-                            <h3 class="benefits__label">Virtudes</h3>
-                            <span class="zt zt-keyboard-double-arrow-right benefits__arrow" aria-hidden="true"></span>
-                        </div>
-                        <h2 class="benefits__title">Lo que puedes esperar de mí</h2>
-                    </div>
-
-                    <div class="accordion">
-                        <div class="accordion__item is-active">
-                            <button class="accordion__trigger" type="button" id="benefits-trigger-1"
-                                aria-expanded="true" aria-controls="benefits-panel-1">
-                                <span class="zt zt-rocket-launch accordion__icon" aria-hidden="true"></span>
-                                <span class="accordion__title">Constancia</span>
-                                <span class="zt zt-arrow-drop-down accordion__caret accordion__caret--closed"
-                                    aria-hidden="true"></span>
-                                <span class="zt zt-arrow-drop-up accordion__caret accordion__caret--open"
-                                    aria-hidden="true"></span>
-                            </button>
-                            <div class="accordion__content" id="benefits-panel-1" role="region"
-                                aria-labelledby="benefits-trigger-1">
-                                <p>Programo y aprendo todos los días. Mantengo un ritmo constante de trabajo y de
-                                    mejora, y puedes verlo en mi actividad de GitHub.</p>
-                            </div>
-                        </div>
-
-                        <div class="accordion__item">
-                            <button class="accordion__trigger" type="button" id="benefits-trigger-2"
-                                aria-expanded="false" aria-controls="benefits-panel-2">
-                                <span class="zt zt-school accordion__icon" aria-hidden="true"></span>
-                                <span class="accordion__title">Ganas de aprender</span>
-                                <span class="zt zt-arrow-drop-down accordion__caret accordion__caret--closed"
-                                    aria-hidden="true"></span>
-                                <span class="zt zt-arrow-drop-up accordion__caret accordion__caret--open"
-                                    aria-hidden="true"></span>
-                            </button>
-                            <div class="accordion__content" id="benefits-panel-2" role="region"
-                                aria-labelledby="benefits-trigger-2">
-                                <p>Cada proyecto es una oportunidad para dominar herramientas nuevas y resolver
-                                    problemas distintos. Si algo no lo sé todavía, lo aprendo.</p>
-                            </div>
-                        </div>
-
-                        <div class="accordion__item">
-                            <button class="accordion__trigger" type="button" id="benefits-trigger-3"
-                                aria-expanded="false" aria-controls="benefits-panel-3">
-                                <span class="zt zt-shield-lock accordion__icon" aria-hidden="true"></span>
-                                <span class="accordion__title">Compromiso</span>
-                                <span class="zt zt-arrow-drop-down accordion__caret accordion__caret--closed"
-                                    aria-hidden="true"></span>
-                                <span class="zt zt-arrow-drop-up accordion__caret accordion__caret--open"
-                                    aria-hidden="true"></span>
-                            </button>
-                            <div class="accordion__content" id="benefits-panel-3" role="region"
-                                aria-labelledby="benefits-trigger-3">
-                                <p>Si me comprometo con algo, lo saco adelante: comunicación clara y seguimiento hasta
-                                    que tu proyecto quede funcionando.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="benefits__slides">
-                    <div class="benefits__slide benefits__art is-active" aria-hidden="true">
-                        <span class="zt zt-rocket-launch"></span>
-                    </div>
-                    <div class="benefits__slide benefits__art" aria-hidden="true">
-                        <span class="zt zt-school"></span>
-                    </div>
-                    <div class="benefits__slide benefits__art" aria-hidden="true">
-                        <span class="zt zt-shield-lock"></span>
-                    </div>
-                </div>
+    <section class="section section--light" id="virtudes">
+        <div class="section__inner">
+            <p class="section__label">Virtudes</p>
+            <h2 class="section__title">Lo que puedes esperar de mí</h2>
+            <div class="grid">
+                <article class="virtue">
+                    <span class="zt zt-rocket-launch virtue__icon" aria-hidden="true"></span>
+                    <h3 class="box__title">Constancia</h3>
+                    <p class="box__text">Programo y aprendo todos los días, con un ritmo constante de trabajo y mejora.
+                    </p>
+                </article>
+                <article class="virtue">
+                    <span class="zt zt-school virtue__icon" aria-hidden="true"></span>
+                    <h3 class="box__title">Ganas de aprender</h3>
+                    <p class="box__text">Cada proyecto es una oportunidad. Si algo no lo sé todavía, lo aprendo.</p>
+                </article>
+                <article class="virtue">
+                    <span class="zt zt-shield-lock virtue__icon" aria-hidden="true"></span>
+                    <h3 class="box__title">Compromiso</h3>
+                    <p class="box__text">Comunicación clara y seguimiento hasta que tu proyecto quede funcionando.</p>
+                </article>
             </div>
         </div>
     </section>
 
     <!-- ===== PROYECTOS ===== -->
-    <section class="industries" id="proyectos">
-        <div class="industries__container">
-            <div class="industries__header">
-                <div class="industries__heading">
-                    <div class="industries__label-row">
-                        <h3 class="industries__label">Proyectos</h3>
-                        <span class="zt zt-keyboard-double-arrow-right industries__arrow" aria-hidden="true"></span>
-                    </div>
-                    <h2 class="industries__title">Lo que estoy construyendo</h2>
-                </div>
-                <p class="industries__text">Estoy preparando proyectos para mostrar aquí. Cada vez que termine uno,
-                    aparecerá en esta sección con fotos y detalles.</p>
-            </div>
-
-            <!-- PENDIENTE (paso de proyectos): más adelante estas tarjetas se leerán de proyectos.json -->
-            <div class="industries__cards">
-                <a href="#contacto" class="industries__card industries__card--web">
-                    <div class="industries__card-head">
-                        <h3 class="industries__card-title">Página web</h3>
-                        <span class="zt zt-arrow-right-alt industries__card-arrow" aria-hidden="true"></span>
-                    </div>
-                    <p class="industries__card-text">Próximamente: mi primer proyecto web. ¿Necesitas uno? Hablemos.
-                    </p>
-                </a>
-
-                <a href="#contacto" class="industries__card industries__card--app">
-                    <div class="industries__card-head">
-                        <h3 class="industries__card-title">Aplicación</h3>
-                        <span class="zt zt-arrow-right-alt industries__card-arrow" aria-hidden="true"></span>
-                    </div>
-                    <p class="industries__card-text">Próximamente: mi primera aplicación. ¿Necesitas una? Hablemos.
-                    </p>
-                </a>
-
-                <a href="#contacto" class="industries__card industries__card--sistema">
-                    <div class="industries__card-head">
-                        <h3 class="industries__card-title">Sistema a medida</h3>
-                        <span class="zt zt-arrow-right-alt industries__card-arrow" aria-hidden="true"></span>
-                    </div>
-                    <p class="industries__card-text">Próximamente: mi primer sistema completo. ¿Necesitas uno?
-                        Hablemos.</p>
-                </a>
-            </div>
-            <div class="industries__more">
-                <a href="https://github.com/leonelbarrantesgarcia-arch" class="industries__more-link" target="_blank"
-                    rel="noopener">
-                    Mientras tanto, mira mi GitHub
-                    <span class="zt zt-arrow-right-alt" aria-hidden="true"></span>
-                </a>
+    <section class="section" id="proyectos">
+        <div class="section__inner">
+            <div class="soon">
+                <p class="section__label">Proyectos</p>
+                <h2 class="section__title">Próximamente</h2>
+                <p class="section__text">Aquí vas a encontrar las páginas y sistemas que vaya creando, con sus
+                    enlaces y detalles.</p>
             </div>
         </div>
     </section>
@@ -543,9 +386,9 @@
                         <div class="footer__column">
                             <p class="footer__title">Secciones</p>
                             <ul class="footer__list">
+                                <li><a href="#sobre-mi" class="footer__link">Sobre mí</a></li>
                                 <li><a href="#servicios" class="footer__link">Servicios</a></li>
                                 <li><a href="#herramientas" class="footer__link">Herramientas</a></li>
-                                <li><a href="#sobre-mi" class="footer__link">Sobre mí</a></li>
                                 <li><a href="#virtudes" class="footer__link">Virtudes</a></li>
                                 <li><a href="#proyectos" class="footer__link">Proyectos</a></li>
                             </ul>

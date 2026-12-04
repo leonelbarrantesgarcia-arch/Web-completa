@@ -170,12 +170,6 @@ jumpTo(1);
 activate();
 scheduleNext();
 
-document.addEventListener("DOMContentLoaded", () => {
-  if (window.UnicornStudio) {
-    UnicornStudio.init();
-  }
-});
-
 /* -------- NAVBAR FIJO AL HACER SCROLL -------- */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -241,9 +235,9 @@ if (hero) {
 
   function actualizarFondo() {
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    // Ajustado con medidas de ZeroTier a 1920x911 y 1280x551
+    // El fondo se desplaza según el alto de la ventana
     const factor = 267.3 / (innerHeight + 3767);
-    // Lo que ZeroTier sube de más al cargar
+    // Ajuste extra al cargar
     const extra = recienCargada ? 0.414 + innerHeight * 0.001228 : 0;
     const desplazamiento = 0.92 - (scrollY + innerHeight) * factor - extra;
 
@@ -362,142 +356,65 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
-/* -------- PARALLAX DEL FONDO DE BENEFITS -------- */
+/* -------- PARTÍCULAS DEL INICIO -------- */
 
-document.addEventListener("DOMContentLoaded", () => {
-  const seccion = document.querySelector(".benefits__media");
-  const fondo = document.querySelector(".benefits__bg");
+const lienzo = document.querySelector(".hero__particles");
 
-  if (!seccion || !fondo) return;
+if (lienzo) {
+  const ctx = lienzo.getContext("2d");
+  const colores = ["#685bc7", "#2ad2c9", "#ffb25b"];
+  const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let puntos = [];
 
-  // Medido en ZeroTier: el fondo se mueve de -100px a +100px
-  const RECORRIDO = 100;
-  let pendiente = false;
-
-  function actualizarFondo() {
-    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const { top, height } = seccion.getBoundingClientRect();
-
-    // 0 = la sección empieza a entrar por abajo; 1 = termina de salir por arriba
-    const progreso = Math.min(
-      1,
-      Math.max(0, (innerHeight - top) / (innerHeight + height)),
-    );
-    const desplazamiento = -RECORRIDO + progreso * RECORRIDO * 2;
-
-    fondo.style.setProperty(
-      "--benefits-parallax",
-      `${desplazamiento / rem}rem`,
-    );
-    pendiente = false;
+  function preparar() {
+    lienzo.width = lienzo.offsetWidth;
+    lienzo.height = lienzo.offsetHeight;
+    // Menos puntos en pantallas pequeñas
+    const cantidad = Math.min(90, Math.floor(lienzo.width / 16));
+    puntos = Array.from({ length: cantidad }, (_, i) => ({
+      x: Math.random() * lienzo.width,
+      y: Math.random() * lienzo.height,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      color: colores[i % colores.length],
+    }));
   }
 
-  function pedirActualizacion() {
-    if (pendiente) return;
-    pendiente = true;
-    requestAnimationFrame(actualizarFondo);
+  function dibujar() {
+    ctx.clearRect(0, 0, lienzo.width, lienzo.height);
+
+    puntos.forEach((p, i) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > lienzo.width) p.vx *= -1;
+      if (p.y < 0 || p.y > lienzo.height) p.vy *= -1;
+
+      // Líneas entre puntos cercanos
+      puntos.slice(i + 1).forEach((q) => {
+        const distancia = Math.hypot(p.x - q.x, p.y - q.y);
+        if (distancia > 120) return;
+        ctx.globalAlpha = (1 - distancia / 120) * 0.35;
+        ctx.strokeStyle = "#b3ade3";
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(q.x, q.y);
+        ctx.stroke();
+      });
+
+      ctx.globalAlpha = 0.8;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    if (!quieto) requestAnimationFrame(dibujar);
   }
 
-  window.addEventListener("scroll", pedirActualizacion, { passive: true });
-  window.addEventListener("resize", pedirActualizacion);
-  actualizarFondo();
-});
-
-/* -------- ACORDEÓN Y CAMBIO DE IMÁGENES DE BENEFITS -------- */
-
-document.addEventListener("DOMContentLoaded", () => {
-  const items = [...document.querySelectorAll(".accordion__item")];
-  const slides = [...document.querySelectorAll(".benefits__slide")];
-
-  if (!items.length || items.length !== slides.length) return;
-
-  // Medido en ZeroTier: el contenido se desliza en 400 ms con la curva "swing" de jQuery
-  const DURACION = 400;
-  const CURVA = "cubic-bezier(0.37, 0, 0.63, 1)";
-
-  const animaciones = new WeakMap();
-
-  // Desliza el contenido de un ítem hacia abajo (abrir) o hacia arriba (cerrar)
-  function deslizar(contenido, abrir) {
-    animaciones.get(contenido)?.cancel();
-
-    // Se muestra primero para poder medir su altura real
-    contenido.style.display = "block";
-    const { paddingTop, paddingBottom } = getComputedStyle(contenido);
-    const abierto = {
-      height: `${contenido.offsetHeight}px`,
-      paddingTop,
-      paddingBottom,
-    };
-    const cerrado = { height: "0px", paddingTop: "0px", paddingBottom: "0px" };
-
-    const animacion = contenido.animate(
-      abrir ? [cerrado, abierto] : [abierto, cerrado],
-      { duration: DURACION, easing: CURVA, fill: "forwards" },
-    );
-    animaciones.set(contenido, animacion);
-
-    animacion.onfinish = () => {
-      contenido.style.display = "";
-      animacion.cancel();
-      animaciones.delete(contenido);
-    };
-  }
-
-  function cambiarItem(nuevo) {
-    const actual = items.find((item) => item.classList.contains("is-active"));
-
-    // Clic en el ítem que ya está abierto: no hace nada (pendiente de confirmar)
-    if (nuevo === actual) return;
-
-    if (actual) {
-      actual.classList.remove("is-active");
-      actual
-        .querySelector(".accordion__trigger")
-        .setAttribute("aria-expanded", "false");
-      deslizar(actual.querySelector(".accordion__content"), false);
-    }
-
-    nuevo.classList.add("is-active");
-    nuevo
-      .querySelector(".accordion__trigger")
-      .setAttribute("aria-expanded", "true");
-    deslizar(nuevo.querySelector(".accordion__content"), true);
-
-    // La imagen que corresponde al ítem abierto (el fundido lo hace el CSS)
-    const posicion = items.indexOf(nuevo);
-    slides.forEach((imagen, i) =>
-      imagen.classList.toggle("is-active", i === posicion),
-    );
-  }
-
-  items.forEach((item) => {
-    item
-      .querySelector(".accordion__trigger")
-      .addEventListener("click", () => cambiarItem(item));
+  preparar();
+  dibujar();
+  window.addEventListener("resize", () => {
+    preparar();
+    if (quieto) dibujar();
   });
-});
-
-// -------- APARICIÓN DE LA IMAGEN DE QUANTUM --------
-
-const quantumImage = document.querySelector(".innovation__stack");
-
-if (quantumImage) {
-  const quantumBox = quantumImage.parentElement;
-
-  const quantumObserver = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-
-    // En móvil el contenedor no se dibuja, así que se anima la imagen
-    const target =
-      getComputedStyle(quantumBox).display === "contents"
-        ? quantumImage
-        : quantumBox;
-
-    // Sin "fill": al terminar, la animación desaparece como en el original
-    target.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 750 });
-    quantumObserver.disconnect();
-  });
-
-  quantumObserver.observe(quantumImage);
 }
