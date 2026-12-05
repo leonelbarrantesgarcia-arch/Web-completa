@@ -362,7 +362,7 @@ const lienzo = document.querySelector(".hero__particles");
 
 if (lienzo) {
   const ctx = lienzo.getContext("2d");
-  const colores = ["#685bc7", "#2ad2c9", "#ffb25b"];
+  const colores = ["#39ff88", "#2ee6d6", "#9b5cff", "#4d7cff"];
   const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let puntos = [];
 
@@ -394,7 +394,7 @@ if (lienzo) {
         const distancia = Math.hypot(p.x - q.x, p.y - q.y);
         if (distancia > 120) return;
         ctx.globalAlpha = (1 - distancia / 120) * 0.35;
-        ctx.strokeStyle = "#b3ade3";
+        ctx.strokeStyle = "#8ff5ea";
         ctx.beginPath();
         ctx.moveTo(p.x, p.y);
         ctx.lineTo(q.x, q.y);
@@ -418,3 +418,13 @@ if (lienzo) {
     if (quieto) dibujar();
   });
 }
+
+/* -------- PADS DE LA CONSOLA DE DJ -------- */
+
+// Cada toque enciende o apaga el pad
+document.querySelectorAll(".pad").forEach((pad) => {
+  pad.addEventListener("click", () => {
+    const encendido = pad.getAttribute("aria-pressed") === "true";
+    pad.setAttribute("aria-pressed", String(!encendido));
+  });
+});
