@@ -1,6 +1,6 @@
 /* ==========================================================
    styles.css  |  Página personal de Leo
-   Paleta: fondo #161c24 · morado #685bc7 · dorado #ffb25b · turquesa #2ad2c9
+   Paleta: fondo #0a0f1e · morado #9b5cff · verde #39ff88 · agua #2ee6d6 · azul #4d7cff · lima #b6ff3b
    ========================================================== */
 
 /* -------- ESTILOS GENERALES -------- */
@@ -12,7 +12,7 @@
 body {
     margin: 0;
     font-family: "Lexend", sans-serif;
-    background-color: #161c24;
+    background-color: #0a0f1e;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -63,8 +63,8 @@ section[id] {
     width: calc(100% - 1.5rem);
     height: 0.125rem;
     box-sizing: border-box;
-    border-bottom: 0.0625rem solid #454f5b;
-    background: linear-gradient(-45deg, #685bc7, #2ad2c9, #685bc7, #ffb25b);
+    border-bottom: 0.0625rem solid #2a3a5c;
+    background: linear-gradient(-45deg, #9b5cff, #2ee6d6, #4d7cff, #39ff88);
     background-size: 300% 300%;
     animation: gradient 20s ease 0.5s infinite;
 }
@@ -129,7 +129,7 @@ section[id] {
     margin: 0;
     z-index: 998;
     padding-inline: max(1.5rem, calc((100% - 81.5rem) / 2 + 1.5rem));
-    background-color: #161c24;
+    background-color: #0a0f1e;
 }
 
 /* -------- LOGOTIPO -------- */
@@ -151,7 +151,7 @@ section[id] {
 
 /* El punto lleva el degradado dorado y morado de la paleta */
 .header__brand-dot {
-    background-image: linear-gradient(-30deg, #ffb25b, #685bc7);
+    background-image: linear-gradient(-30deg, #39ff88, #9b5cff);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -185,7 +185,7 @@ section[id] {
 
 .header__main-link:hover {
     color: #fff;
-    background-color: rgb(81, 90, 100);
+    background-color: rgb(35, 48, 78);
 }
 
 /* -------- BOTONES DE ACCION -------- */
@@ -202,7 +202,7 @@ section[id] {
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem 0;
-    color: #ffb25b;
+    color: #39ff88;
     text-decoration: none;
     font-size: 1rem;
     font-weight: 700;
@@ -230,11 +230,11 @@ section[id] {
     border: 3px solid transparent;
     border-radius: 8px;
     background:
-        linear-gradient(150deg, rgb(128, 89, 46), rgb(52, 46, 100)) padding-box,
-        linear-gradient(150deg, rgb(255, 178, 91), rgb(104, 91, 199)) border-box;
+        linear-gradient(150deg, #14653f, #43277a) padding-box,
+        linear-gradient(150deg, #39ff88, #9b5cff) border-box;
     box-shadow:
         inset -0.03125rem -0.03125rem 0 0 rgba(210, 206, 238, 0.5),
-        inset 0.0625rem 0.0625rem 0 0 rgba(171, 119, 61, 0.25);
+        inset 0.0625rem 0.0625rem 0 0 rgba(57, 255, 136, 0.25);
     transition: all 0.5s ease;
 }
 
@@ -266,7 +266,7 @@ section[id] {
 }
 
 .header__actions .header__contact::after {
-    background: linear-gradient(150deg, rgba(255, 178, 91, 0.5), rgba(104, 91, 199, 0.5));
+    background: linear-gradient(150deg, rgba(57, 255, 136, 0.5), rgba(155, 92, 255, 0.5));
     filter: blur(0.5rem);
 }
 
@@ -307,10 +307,10 @@ section[id] {
     width: 100%;
     height: 64.479rem;
     background-image:
-        radial-gradient(40rem 28rem at 75% 18%, rgba(104, 91, 199, 0.55), transparent 70%),
-        radial-gradient(34rem 24rem at 15% 30%, rgba(255, 178, 91, 0.28), transparent 70%),
-        radial-gradient(30rem 22rem at 55% 45%, rgba(42, 210, 201, 0.18), transparent 70%);
-    background-color: #161c24;
+        radial-gradient(40rem 28rem at 75% 18%, rgba(155, 92, 255, 0.55), transparent 70%),
+        radial-gradient(34rem 24rem at 15% 30%, rgba(57, 255, 136, 0.28), transparent 70%),
+        radial-gradient(30rem 22rem at 55% 45%, rgba(46, 230, 214, 0.18), transparent 70%);
+    background-color: #0a0f1e;
     background-size: cover;
     background-position: 50% 0%;
     background-repeat: no-repeat;
@@ -327,8 +327,8 @@ section[id] {
     left: 0;
     width: 100%;
     height: calc(100% + 8.558rem);
-    background-image: linear-gradient(rgba(22, 28, 36, 0.67) 33%,
-            rgb(22, 28, 36) 90%);
+    background-image: linear-gradient(rgba(10, 15, 30, 0.67) 33%,
+            rgb(10, 15, 30) 90%);
     z-index: -1;
     pointer-events: none;
 }
@@ -337,10 +337,10 @@ section[id] {
 @media (min-width: 48rem) {
     .hero::before {
         background-image:
-            linear-gradient(rgba(22, 28, 36, 0.67) 33%, rgb(22, 28, 36) 90%),
-            radial-gradient(40rem 28rem at 75% 18%, rgba(104, 91, 199, 0.55), transparent 70%),
-            radial-gradient(34rem 24rem at 15% 30%, rgba(255, 178, 91, 0.28), transparent 70%),
-            radial-gradient(30rem 22rem at 55% 45%, rgba(42, 210, 201, 0.18), transparent 70%);
+            linear-gradient(rgba(10, 15, 30, 0.67) 33%, rgb(10, 15, 30) 90%),
+            radial-gradient(40rem 28rem at 75% 18%, rgba(155, 92, 255, 0.55), transparent 70%),
+            radial-gradient(34rem 24rem at 15% 30%, rgba(57, 255, 136, 0.28), transparent 70%),
+            radial-gradient(30rem 22rem at 55% 45%, rgba(46, 230, 214, 0.18), transparent 70%);
         background-size: 100% 100%;
         background-position: 0% 0%;
         height: calc((100% + 8.5rem) * 1.4);
@@ -409,7 +409,7 @@ section[id] {
 }
 
 .hero__gradient {
-    background: linear-gradient(-30deg, #685bc7, #2ad2c9, #685bc7, #2ad2c9);
+    background: linear-gradient(-30deg, #39ff88, #2ee6d6, #39ff88, #2ee6d6);
     background-size: 400% 400%;
     background-clip: text;
     -webkit-background-clip: text;
@@ -422,7 +422,7 @@ section[id] {
     position: relative;
     display: inline-block;
     padding-bottom: 0.125rem;
-    background-image: linear-gradient(to right, #ffb25b, #ffb25b);
+    background-image: linear-gradient(to right, #b6ff3b, #b6ff3b);
     background-repeat: no-repeat;
     background-position: 0% 100%;
     background-size: 0% 0.375rem;
@@ -668,7 +668,7 @@ section[id] {
 
 /* ---------- FOOTER ---------- */
 .footer {
-    background-color: #161c24;
+    background-color: #0a0f1e;
     line-height: 1.5;
 }
 
@@ -690,15 +690,15 @@ section[id] {
 .footer__top {
     position: relative;
     padding: 3rem 0.75rem 1.5rem;
-    background-color: #161c24;
-    box-shadow: 0 0.125rem 0.25rem rgba(22, 28, 36, 0.75);
+    background-color: #0a0f1e;
+    box-shadow: 0 0.125rem 0.25rem rgba(10, 15, 30, 0.75);
 }
 
 .footer__line {
     max-width: 80rem;
     height: 0.0625rem;
     margin: 0 auto;
-    background-image: linear-gradient(-45deg, #685bc7, #2ad2c9, #685bc7, #ffb25b);
+    background-image: linear-gradient(-45deg, #9b5cff, #2ee6d6, #4d7cff, #39ff88);
     background-size: 300% 300%;
     animation: gradient 20s ease 0.5s infinite;
 }
@@ -706,7 +706,7 @@ section[id] {
 /* Degradado oscuro del footer */
 .footer__body {
     padding: 0 0.75rem;
-    background-image: linear-gradient(#161c24 0%, rgba(22, 28, 36, 0.75) 100%);
+    background-image: linear-gradient(#0a0f1e 0%, rgba(10, 15, 30, 0.75) 100%);
 }
 
 .footer__container {
@@ -823,7 +823,7 @@ section[id] {
 .footer .footer__title {
     margin-bottom: 0.75rem;
     padding-bottom: 0.6875rem;
-    border-bottom: 1px solid #454f5b;
+    border-bottom: 1px solid #2a3a5c;
     color: #dfe3e8;
     font-size: 1rem;
     font-weight: 700;
@@ -842,7 +842,7 @@ section[id] {
 }
 
 .footer__gradient {
-    background-image: linear-gradient(-30deg, #685bc7, #2ad2c9, #685bc7, #ffb25b);
+    background-image: linear-gradient(-30deg, #9b5cff, #2ee6d6, #4d7cff, #39ff88);
     background-size: 400% 400%;
     background-clip: text;
     -webkit-background-clip: text;
@@ -855,7 +855,7 @@ section[id] {
     display: flex;
     gap: 1.5rem;
     padding: 0.75rem 0.75rem 0;
-    border-top: 1px solid #454f5b;
+    border-top: 1px solid #2a3a5c;
     color: #fff;
     font-size: 0.75rem;
 }
@@ -905,7 +905,7 @@ section[id] {
     position: relative;
     z-index: 2;
     padding: 0 0.75rem;
-    background-color: #161c24;
+    background-color: #0a0f1e;
 }
 
 /* El margen negativo sube la caja sobre la parte blanca */
@@ -917,7 +917,7 @@ section[id] {
     margin: -9rem auto 0;
     padding: 1.5rem;
     border-radius: 24px;
-    background-image: linear-gradient(135deg, #685bc7 0%, #463d85 100%);
+    background-image: linear-gradient(135deg, #9b5cff 0%, #2a1c63 100%);
 }
 
 .cta__content {
@@ -986,11 +986,11 @@ section[id] {
     border: 3px solid transparent;
     border-radius: 8px;
     background:
-        linear-gradient(#212b36, #161c24) padding-box,
-        linear-gradient(150deg, #ffb25b, #685bc7) border-box;
+        linear-gradient(150deg, #14653f, #43277a) padding-box,
+        linear-gradient(150deg, #39ff88, #9b5cff) border-box;
     box-shadow:
         inset -0.03125rem -0.03125rem 0 0 rgba(210, 206, 238, 0.5),
-        inset 0.0625rem 0.0625rem 0 0 rgba(171, 119, 61, 0.25);
+        inset 0.0625rem 0.0625rem 0 0 rgba(57, 255, 136, 0.25);
     transform-style: preserve-3d;
 }
 
@@ -1012,7 +1012,7 @@ section[id] {
 }
 
 .cta__contact::after {
-    background-image: linear-gradient(150deg, rgba(255, 178, 91, 0.5), rgba(104, 91, 199, 0.5));
+    background-image: linear-gradient(150deg, rgba(57, 255, 136, 0.5), rgba(155, 92, 255, 0.5));
 }
 
 .cta__contact:hover {
@@ -1041,12 +1041,12 @@ section[id] {
 
 .footer__link:hover,
 .footer__legal-link:hover {
-    color: #ffb441;
+    color: #39ff88;
 }
 
 .footer__badge:hover {
-    border-color: #b3ade3;
-    color: #ffb25b;
+    border-color: #8ff5ea;
+    color: #39ff88;
 }
 
 .footer__social-link svg {
@@ -1054,7 +1054,7 @@ section[id] {
 }
 
 .footer__social-link:hover svg {
-    fill: #ffb25b;
+    fill: #39ff88;
 }
 
 /* ---------- CTA Y FOOTER: RESPONSIVE ---------- */
@@ -1204,7 +1204,7 @@ section[id] {
 .mobile-menu__overlay {
     position: absolute;
     inset: 0;
-    background-color: rgba(22, 28, 36, 0.75);
+    background-color: rgba(10, 15, 30, 0.75);
 }
 
 /* Contenedor principal */
@@ -1275,7 +1275,7 @@ section[id] {
     padding: 0.75rem 1.25rem;
     border: none;
     background: transparent;
-    color: #161c24;
+    color: #0a0f1e;
     font-family: inherit;
     font-size: 0.8125rem;
     font-weight: 400;
@@ -1497,10 +1497,10 @@ section[id] {
 
 /* ---------- SECCIONES (colores: cambia estas variables) ---------- */
 .section {
-    --fondo: #161c24;
+    --fondo: #0a0f1e;
     --texto: #f4f6f8;
     --titulo: #ffffff;
-    --acento: #b3ade3;
+    --acento: #8ff5ea;
     position: relative;
     overflow: hidden;
     padding: 5rem 1.5rem;
@@ -1509,14 +1509,14 @@ section[id] {
 }
 
 .section--soft {
-    --fondo: #212b36;
+    --fondo: #111a2e;
 }
 
 .section--light {
-    --fondo: #faf6f0;
+    --fondo: #f1fbf8;
     --texto: #454f5b;
-    --titulo: #212b36;
-    --acento: #685bc7;
+    --titulo: #111a2e;
+    --acento: #6d2fd6;
 }
 
 .section__inner {
@@ -1559,9 +1559,9 @@ section[id] {
     border: 0.375rem solid transparent;
     border-radius: 50%;
     background:
-        linear-gradient(#212b36, #212b36) padding-box,
-        linear-gradient(150deg, #ffb25b, #685bc7, #2ad2c9) border-box;
-    color: #ffb25b;
+        linear-gradient(#111a2e, #111a2e) padding-box,
+        linear-gradient(150deg, #39ff88, #9b5cff, #2ee6d6) border-box;
+    color: #39ff88;
     font-size: 7rem;
     font-weight: 700;
     object-fit: cover;
@@ -1569,7 +1569,7 @@ section[id] {
 
 .about__subtitle {
     margin: 0 0 1.5rem;
-    color: #2ad2c9;
+    color: #2ee6d6;
     font-weight: 700;
     line-height: 1.5;
 }
@@ -1578,8 +1578,8 @@ section[id] {
     position: absolute;
     inset: -5rem;
     background-image:
-        radial-gradient(28rem 18rem at 20% 50%, rgba(104, 91, 199, 0.4), transparent 70%),
-        radial-gradient(22rem 16rem at 80% 70%, rgba(42, 210, 201, 0.18), transparent 70%);
+        radial-gradient(28rem 18rem at 20% 50%, rgba(155, 92, 255, 0.4), transparent 70%),
+        radial-gradient(22rem 16rem at 80% 70%, rgba(46, 230, 214, 0.18), transparent 70%);
     animation: flotar 14s ease-in-out infinite alternate;
 }
 
@@ -1589,7 +1589,7 @@ section[id] {
     gap: 0.5rem;
     margin-top: 0.5rem;
     padding: 0.75rem 1.5rem;
-    border: 2px solid #685bc7;
+    border: 2px solid #9b5cff;
     border-radius: 999px;
     color: #fff;
     font-weight: 700;
@@ -1598,7 +1598,7 @@ section[id] {
 }
 
 .button:hover {
-    background-color: #685bc7;
+    background-color: #9b5cff;
 }
 
 /* ---------- TARJETAS SIMPLES ---------- */
@@ -1611,19 +1611,19 @@ section[id] {
 
 .box {
     padding: 2rem;
-    border: 1px solid #454f5b;
+    border: 1px solid #2a3a5c;
     border-radius: 1.25rem;
-    background-color: #161c24;
+    background-color: #0a0f1e;
     transition: transform 0.3s, border-color 0.3s;
 }
 
 .box:hover {
     transform: translateY(-0.25rem);
-    border-color: #ffb25b;
+    border-color: #39ff88;
 }
 
 .box__icon {
-    color: #ffb25b;
+    color: #39ff88;
     font-size: 2.25rem;
 }
 
@@ -1648,7 +1648,7 @@ section[id] {
     width: 5rem;
     height: 5rem;
     border-radius: 50%;
-    background-color: #685bc7;
+    background-color: #9b5cff;
     color: #fff;
     font-size: 2.25rem;
 }
@@ -1662,6 +1662,59 @@ section[id] {
     color: var(--titulo);
 }
 
+/* ---------- CONSOLA DE DJ ---------- */
+.deck {
+    padding: 1.25rem;
+    border: 1px solid #2a3a5c;
+    border-radius: 1.25rem;
+    background-color: #0a0f1e;
+    box-shadow: 0 0 2rem rgba(155, 92, 255, 0.25);
+}
+
+/* Perillas y luz de la parte de arriba */
+.deck__top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #2a3a5c;
+}
+
+.deck__knob {
+    position: relative;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid #9b5cff;
+    border-radius: 50%;
+    background-color: #111a2e;
+    transform: rotate(-45deg);
+    transition: transform 0.6s;
+}
+
+.deck__knob::after {
+    content: "";
+    position: absolute;
+    top: 0.125rem;
+    left: calc(50% - 0.0625rem);
+    width: 0.125rem;
+    height: 0.4375rem;
+    background-color: #39ff88;
+}
+
+.deck:hover .deck__knob {
+    transform: rotate(60deg);
+}
+
+.deck__led {
+    width: 0.625rem;
+    height: 0.625rem;
+    margin-left: auto;
+    border-radius: 50%;
+    background-color: #39ff88;
+    box-shadow: 0 0 0.625rem #39ff88;
+}
+
 .tools__list {
     display: flex;
     flex-wrap: wrap;
@@ -1671,17 +1724,66 @@ section[id] {
     list-style: none;
 }
 
-.tools__list li {
+/* Etiquetas pequeñas con una luz como las de una consola */
+.pad {
+    --color: #39ff88;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     padding: 0.5rem 1rem;
-    border: 1px solid #454f5b;
+    border: 1px solid var(--color);
     border-radius: 999px;
-    font-size: 0.875rem;
+    background-color: #111a2e;
+    color: #fff;
+    font: 500 0.875rem "Lexend", sans-serif;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+.pad::before {
+    content: "";
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 50%;
+    background-color: var(--color);
+    box-shadow: 0 0 0.375rem var(--color);
+}
+
+.tools__list li:nth-child(4n + 2) .pad {
+    --color: #2ee6d6;
+}
+
+.tools__list li:nth-child(4n + 3) .pad {
+    --color: #4d7cff;
+}
+
+.tools__list li:nth-child(4n) .pad {
+    --color: #9b5cff;
+}
+
+.pad:hover,
+.pad:focus-visible,
+.pad[aria-pressed="true"] {
+    background-color: var(--color);
+    color: #0a0f1e;
+    box-shadow: 0 0 1rem var(--color);
+}
+
+.pad:hover::before,
+.pad:focus-visible::before,
+.pad[aria-pressed="true"]::before {
+    background-color: #0a0f1e;
+    box-shadow: none;
+}
+
+.pad:active {
+    transform: scale(0.95);
 }
 
 /* ---------- PROYECTOS ---------- */
 .soon {
     padding: 3rem 1.5rem;
-    border: 2px dashed #685bc7;
+    border: 2px dashed #9b5cff;
     border-radius: 1.5rem;
     text-align: center;
 }
@@ -1732,4 +1834,133 @@ section[id] {
 
 .header__logo-link {
     text-decoration: none;
+}
+
+/* ---------- BRILLOS NEÓN ---------- */
+.header__contact,
+.cta__contact {
+    box-shadow: 0 0 1rem rgba(155, 92, 255, 0.55), 0 0 0.5rem rgba(57, 255, 136, 0.35);
+}
+
+.header__contact:hover,
+.cta__contact:hover {
+    box-shadow: 0 0 1.5rem rgba(155, 92, 255, 0.8), 0 0 0.75rem rgba(57, 255, 136, 0.6);
+}
+
+.hero__gradient {
+    filter: drop-shadow(0 0 0.4rem rgba(57, 255, 136, 0.55));
+}
+
+/* Ícono de "play" en el botón Contáctame */
+.header__contact .zt-forum::before {
+    content: "play_arrow";
+}
+
+/* El menú móvil tiene fondo claro: verde oscuro para que se lea */
+.mobile-menu__start {
+    color: #0f7a45;
+}
+
+/* ---------- LOGO: CUADRO NEÓN ---------- */
+.logo-mark {
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-right: 0.625rem;
+    filter: drop-shadow(0 0 0.3rem rgba(57, 255, 136, 0.55));
+    transition: filter 0.3s;
+}
+
+.header__logo-link:hover .logo-mark {
+    filter: drop-shadow(0 0 0.7rem rgba(57, 255, 136, 0.9));
+}
+
+.footer__brand-name {
+    display: flex;
+    align-items: center;
+}
+
+/* ---------- SOBRE MÍ: BARRAS BAJO LA FOTO ---------- */
+.about__media {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.about__eq {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.375rem;
+    height: 2.5rem;
+}
+
+.about__eq span {
+    width: 0.5625rem;
+    height: 100%;
+    border-radius: 0.1875rem;
+    background-color: #39ff88;
+    transform-origin: bottom;
+    animation: barras 0.8s ease-in-out infinite alternate;
+}
+
+.about__eq span:nth-child(4n + 2) {
+    background-color: #2ee6d6;
+}
+
+.about__eq span:nth-child(4n + 3) {
+    background-color: #4d7cff;
+}
+
+.about__eq span:nth-child(4n) {
+    background-color: #9b5cff;
+}
+
+/* Cada barra empieza en un momento distinto */
+.about__eq span:nth-child(2) {
+    animation-delay: -0.5s;
+}
+
+.about__eq span:nth-child(3) {
+    animation-delay: -0.2s;
+}
+
+.about__eq span:nth-child(4) {
+    animation-delay: -0.7s;
+}
+
+.about__eq span:nth-child(5) {
+    animation-delay: -0.4s;
+}
+
+.about__eq span:nth-child(6) {
+    animation-delay: -0.1s;
+}
+
+.about__eq span:nth-child(7) {
+    animation-delay: -0.6s;
+}
+
+.about__eq span:nth-child(8) {
+    animation-delay: -0.3s;
+}
+
+.about__eq span:nth-child(9) {
+    animation-delay: -0.75s;
+}
+
+@keyframes barras {
+    from {
+        transform: scaleY(0.2);
+    }
+
+    to {
+        transform: scaleY(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about__eq span {
+        animation: none;
+        transform: scaleY(0.6);
+    }
 }
