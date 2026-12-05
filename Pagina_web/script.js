@@ -418,3 +418,13 @@ if (lienzo) {
     if (quieto) dibujar();
   });
 }
+
+/* -------- PADS DE LA CONSOLA DE DJ -------- */
+
+// Cada toque enciende o apaga el pad
+document.querySelectorAll(".pad").forEach((pad) => {
+  pad.addEventListener("click", () => {
+    const encendido = pad.getAttribute("aria-pressed") === "true";
+    pad.setAttribute("aria-pressed", String(!encendido));
+  });
+});
