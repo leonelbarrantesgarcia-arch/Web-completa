@@ -100,11 +100,6 @@
             <!-- Botones de acción -->
             <div class="header__actions">
 
-                <a href="#sobre-mi" class="header__start">
-                    <span class="zt zt-rocket-launch" aria-hidden="true"></span>
-                    Conóceme
-                </a>
-
                 <a href="#contacto" class="header__contact">
                     <span class="zt zt-forum" aria-hidden="true"></span>
                     Contáctame
@@ -173,12 +168,6 @@
                         Contáctame
                     </a>
 
-                    <a href="#sobre-mi" class="header__start mobile-menu__start">
-
-                        <span class="zt zt-rocket-launch" aria-hidden="true"></span>
-                        Conóceme
-                    </a>
-
                 </div>
 
             </div>
@@ -223,27 +212,10 @@
     <!-- ===== SOBRE MÍ ===== -->
     <section class="about section" id="sobre-mi">
         <div class="about__glow" aria-hidden="true"></div>
-        <div class="section__inner about__inner">
-            <div class="about__media">
-                <!-- Cuando tengas tu foto, cambia el div "about__photo" por:
-                     <img class="about__photo" src="img/leo.jpg" alt="Foto de Leo"> -->
-                <div class="about__photo" aria-hidden="true">L</div>
-                <!-- Barras de ecualizador -->
-                <div class="about__eq" aria-hidden="true">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            </div>
-            <div>
+        <div class="section__inner intro">
+            <div class="intro__text">
                 <p class="section__label">Sobre mí</p>
-                <h2 class="section__title">Hola, soy Leo</h2>
+                <h2 class="intro__title">Hola, soy Leo. <span>Creo lo que imaginas.</span></h2>
                 <p class="about__subtitle">Leonel Barrantes García · Ingeniero en sistemas computacionales,
                     Universidad Latina, 2025</p>
                 <p class="section__text">Estudié sistemas porque me gustó la idea de poder crear cosas. Lo que más
@@ -256,6 +228,51 @@
                 <a href="https://github.com/leonelbarrantesgarcia-arch" class="button" target="_blank" rel="noopener">
                     <span class="zt zt-terminal-2" aria-hidden="true"></span> Ver mi GitHub
                 </a>
+            </div>
+            <div class="intro__visual" aria-hidden="true">
+                <div class="intro__figure">
+                    <svg class="intro__letter" viewBox="20 0 200 250">
+                        <defs>
+                            <path id="formaL"
+                                d="M30 30a12 12 0 0 1 12-12h36a12 12 0 0 1 12 12v140h90a12 12 0 0 1 12 12v44a12 12 0 0 1-12 12H42a12 12 0 0 1-12-12z" />
+                            <linearGradient id="caraL" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0" stop-color="#b6ffd2" />
+                                <stop offset="0.35" stop-color="#39ff88" />
+                                <stop offset="0.65" stop-color="#2ee6d6" />
+                                <stop offset="1" stop-color="#9b5cff" />
+                            </linearGradient>
+                            <linearGradient id="ladoL" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#1c8f7a" />
+                                <stop offset="1" stop-color="#43277a" />
+                            </linearGradient>
+                        </defs>
+                        <use href="#formaL" transform="translate(24 -12)" fill="url(#ladoL)" />
+                        <use href="#formaL" transform="translate(22 -11)" fill="url(#ladoL)" />
+                        <use href="#formaL" transform="translate(20 -10)" fill="url(#ladoL)" />
+                        <use href="#formaL" transform="translate(18 -9)" fill="url(#ladoL)" />
+                        <use href="#formaL" transform="translate(16 -8)" fill="url(#ladoL)" />
+                        <use href="#formaL" transform="translate(14 -7)" fill="url(#ladoL)" />
+                        <use href="#formaL" transform="translate(12 -6)" fill="url(#ladoL)" />
+                        <use href="#formaL" transform="translate(10 -5)" fill="url(#ladoL)" />
+                        <use href="#formaL" transform="translate(8 -4)" fill="url(#ladoL)" />
+                        <use href="#formaL" transform="translate(6 -3)" fill="url(#ladoL)" />
+                        <use href="#formaL" transform="translate(4 -2)" fill="url(#ladoL)" />
+                        <use href="#formaL" transform="translate(2 -1)" fill="url(#ladoL)" />
+                        <use href="#formaL" fill="url(#caraL)" stroke="#ffffff" stroke-opacity="0.55"
+                            stroke-width="2" />
+                    </svg>
+                    <span class="intro__chip intro__chip--uno">&lt;/&gt;</span>
+                    <span class="intro__chip intro__chip--dos">{ }</span>
+                </div>
+                <div class="window intro__code">
+                    <div class="window__bar"><span></span><span></span><span></span>
+                        <p>leo.js</p>
+                    </div>
+                    <pre class="window__code"><b>const</b> leo = {
+  rol: <i>"Desarrollador"</i>,
+  crea: [<i>"web"</i>, <i>"apps"</i>, <i>"sistemas"</i>]
+};</pre>
+                </div>
             </div>
         </div>
     </section>
@@ -284,25 +301,44 @@
             </div>
             <div class="tools" id="herramientas">
                 <h3 class="tools__title">Tecnologías con las que trabajo</h3>
-                <div class="deck">
-                    <div class="deck__top" aria-hidden="true">
-                        <span class="deck__knob"></span>
-                        <span class="deck__knob"></span>
-                        <span class="deck__knob"></span>
-                        <span class="deck__led"></span>
+                <div class="window">
+                    <div class="window__bar" aria-hidden="true"><span></span><span></span><span></span>
+                        <p>tecnologias</p>
                     </div>
                     <ul class="tools__list">
-                        <li><button class="pad" type="button" aria-pressed="false">JavaScript</button></li>
-                        <li><button class="pad" type="button" aria-pressed="false">HTML5</button></li>
-                        <li><button class="pad" type="button" aria-pressed="false">CSS3</button></li>
-                        <li><button class="pad" type="button" aria-pressed="false">Node.js</button></li>
-                        <li><button class="pad" type="button" aria-pressed="false">PHP</button></li>
-                        <li><button class="pad" type="button" aria-pressed="false">C#</button></li>
-                        <li><button class="pad" type="button" aria-pressed="false">C++</button></li>
-                        <li><button class="pad" type="button" aria-pressed="false">Git</button></li>
-                        <li><button class="pad" type="button" aria-pressed="false">GitHub</button></li>
-                        <li><button class="pad" type="button" aria-pressed="false">Firebase</button></li>
-                        <li><button class="pad" type="button" aria-pressed="false">Visual Studio Code</button></li>
+                        <li class="tool"><img
+                                src="https://cdn.jsdelivr.net/npm/devicon@2.17.0/icons/javascript/javascript-original.svg"
+                                alt="">JavaScript</li>
+                        <li class="tool"><img
+                                src="https://cdn.jsdelivr.net/npm/devicon@2.17.0/icons/html5/html5-original.svg"
+                                alt="">HTML5</li>
+                        <li class="tool"><img
+                                src="https://cdn.jsdelivr.net/npm/devicon@2.17.0/icons/css3/css3-original.svg"
+                                alt="">CSS3</li>
+                        <li class="tool"><img
+                                src="https://cdn.jsdelivr.net/npm/devicon@2.17.0/icons/nodejs/nodejs-original.svg"
+                                alt="">Node.js</li>
+                        <li class="tool"><img
+                                src="https://cdn.jsdelivr.net/npm/devicon@2.17.0/icons/php/php-original.svg" alt="">PHP
+                        </li>
+                        <li class="tool"><img
+                                src="https://cdn.jsdelivr.net/npm/devicon@2.17.0/icons/csharp/csharp-original.svg"
+                                alt="">C#</li>
+                        <li class="tool"><img
+                                src="https://cdn.jsdelivr.net/npm/devicon@2.17.0/icons/cplusplus/cplusplus-original.svg"
+                                alt="">C++</li>
+                        <li class="tool"><img
+                                src="https://cdn.jsdelivr.net/npm/devicon@2.17.0/icons/git/git-original.svg" alt="">Git
+                        </li>
+                        <li class="tool"><img class="tool__light"
+                                src="https://cdn.jsdelivr.net/npm/devicon@2.17.0/icons/github/github-original.svg"
+                                alt="">GitHub</li>
+                        <li class="tool"><img
+                                src="https://cdn.jsdelivr.net/npm/devicon@2.17.0/icons/firebase/firebase-original.svg"
+                                alt="">Firebase</li>
+                        <li class="tool"><img
+                                src="https://cdn.jsdelivr.net/npm/devicon@2.17.0/icons/vscode/vscode-original.svg"
+                                alt="">Visual Studio Code</li>
                     </ul>
                 </div>
             </div>
