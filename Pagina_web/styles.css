@@ -640,6 +640,8 @@ body::after {
 
 .portada__titulo span {
     display: block;
+    margin-top: 0.14em;
+    /* aire entre la y de arriba y la i de abajo */
     padding-bottom: 0.15em;
     /* que no se corte la g */
     background-image: linear-gradient(90deg, #39ff88, #2ee6d6, #9b5cff);
@@ -1011,10 +1013,47 @@ body::after {
     /* igual que el espacio entre secciones */
 }
 
+.tools__label,
 .tools__title {
-    margin: 0 0 1rem;
     padding-left: var(--sangria);
-    color: #fff;
+}
+
+.tools__label {
+    font-family: monospace;
+    font-size: 1rem;
+}
+
+/* Cursor de terminal al final del título */
+.tools__title::after {
+    content: "_";
+    color: #39ff88;
+    animation: cursor 1s steps(1) infinite;
+}
+
+.codigo__palabra {
+    display: inline-block;
+}
+
+.codigo__palabra:first-child {
+    color: #2ee6d6;
+}
+
+.codigo__letra {
+    position: relative;
+}
+
+/* Mientras se descifra, cada letra muestra un símbolo */
+.codigo__letra.is-cifrada {
+    -webkit-text-fill-color: transparent;
+}
+
+.codigo__letra.is-cifrada::after {
+    content: attr(data-simbolo);
+    position: absolute;
+    inset: 0;
+    -webkit-text-fill-color: #39ff88;
+    font-family: monospace;
+    text-align: center;
 }
 
 .tools__list {
@@ -1022,7 +1061,7 @@ body::after {
     grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
     gap: 1.25rem;
     margin: 0;
-    padding: 1.25rem 0 0;
+    padding: 0.75rem 0 0;
     /* mismo ancho que las demás tarjetas */
     list-style: none;
 }
@@ -1534,7 +1573,88 @@ body::after {
     }
 }
 
+/* ---------- APARECER AL BAJAR ---------- */
+.revelar {
+    opacity: 0;
+}
+
+/* Encabezados: entran desde la izquierda y se enfocan */
+.revelar--texto.is-visible {
+    animation: entrar-texto 0.8s ease-out var(--retraso) both;
+}
+
+/* Tarjetas: se levantan una tras otra */
+.revelar--tarjeta.is-visible {
+    animation: entrar-tarjeta 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) var(--retraso) both;
+}
+
+/* Paneles: se "compilan" de arriba hacia abajo con una línea de luz */
+.revelar--panel.is-visible {
+    position: relative;
+    animation: compilar 1.2s ease-in-out var(--retraso) both;
+}
+
+.revelar--panel.is-visible::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 0.125rem;
+    background: linear-gradient(90deg, transparent, #39ff88, #2ee6d6, #9b5cff, transparent);
+    box-shadow: 0 0 1.5rem 0.25rem rgba(46, 230, 214, 0.6);
+    pointer-events: none;
+    animation: linea 1.2s ease-in-out var(--retraso) both;
+}
+
 /* ---------- ANIMACIONES ---------- */
+@keyframes entrar-texto {
+    from {
+        opacity: 0;
+        translate: -3rem 0;
+        filter: blur(0.5rem);
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+        filter: blur(0);
+    }
+}
+
+@keyframes entrar-tarjeta {
+    from {
+        opacity: 0;
+        transform: perspective(50rem) translateY(3rem) rotateX(-35deg) scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes compilar {
+    from {
+        opacity: 1;
+        clip-path: inset(0 0 100% 0);
+    }
+
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes linea {
+    from {
+        top: 0;
+    }
+
+    to {
+        top: 100%;
+    }
+}
+
 @keyframes aurora {
     from {
         transform: translate(-3rem, -2rem) scale(1);

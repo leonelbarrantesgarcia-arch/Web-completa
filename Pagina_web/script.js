@@ -337,3 +337,102 @@ if (lienzo) {
     if (quieto) dibujar();
   });
 }
+
+/* -------- APARECER AL BAJAR -------- */
+
+const sinMovimiento = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+).matches;
+
+if (!sinMovimiento && "IntersectionObserver" in window) {
+  const grupos = {
+    texto:
+      ".section__inner > .section__label, .section__inner > .section__title, .tools__label",
+    tarjeta: ".box, .virtue, .tool",
+    panel: ".intro, .soon, .cta__card",
+  };
+
+  const observador = new IntersectionObserver(
+    (entradas) => {
+      let turno = 0;
+
+      entradas.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        // Los que aparecen juntos salen uno después del otro
+        target.style.setProperty("--retraso", `${turno++ * 90}ms`);
+        target.classList.add("is-visible");
+        observador.unobserve(target);
+      });
+    },
+    { rootMargin: "0px 0px -10% 0px" },
+  );
+
+  Object.entries(grupos).forEach(([tipo, selector]) => {
+    document.querySelectorAll(selector).forEach((elemento) => {
+      const clases = ["revelar", `revelar--${tipo}`];
+      elemento.classList.add(...clases);
+
+      // Al terminar se quitan las clases para que el hover funcione normal
+      elemento.addEventListener("animationend", (event) => {
+        if (event.target !== elemento || event.pseudoElement) return;
+        if (!elemento.classList.contains("is-visible")) return;
+        elemento.classList.remove(...clases, "is-visible");
+      });
+
+      observador.observe(elemento);
+    });
+  });
+
+  /* -------- TÍTULO DE TECNOLOGÍAS QUE SE DESCIFRA -------- */
+
+  const titulo = document.querySelector(".tools__title");
+
+  if (titulo) {
+    const texto = titulo.textContent.trim();
+    const simbolos = "<>{}[]/=;01#$";
+    const alAzar = () => simbolos[Math.floor(Math.random() * simbolos.length)];
+    const letras = [];
+
+    // Los lectores de pantalla leen el título completo
+    titulo.setAttribute("aria-label", texto);
+    titulo.textContent = "";
+
+    texto.split(" ").forEach((palabra, i) => {
+      if (i > 0) titulo.append(" ");
+      const grupo = document.createElement("span");
+      grupo.className = "codigo__palabra";
+      grupo.setAttribute("aria-hidden", "true");
+
+      [...palabra].forEach((caracter) => {
+        const letra = document.createElement("span");
+        letra.className = "codigo__letra is-cifrada";
+        letra.textContent = caracter;
+        letra.dataset.simbolo = alAzar();
+        grupo.append(letra);
+        letras.push(letra);
+      });
+
+      titulo.append(grupo);
+    });
+
+    const observadorTitulo = new IntersectionObserver(
+      ([entrada]) => {
+        if (!entrada.isIntersecting) return;
+        observadorTitulo.disconnect();
+
+        let paso = 0;
+        const reloj = setInterval(() => {
+          paso++;
+          letras.forEach((letra, i) => {
+            if (i < paso - 6) letra.classList.remove("is-cifrada");
+            else letra.dataset.simbolo = alAzar();
+          });
+          if (paso - 6 >= letras.length) clearInterval(reloj);
+        }, 50);
+      },
+      { rootMargin: "0px 0px -15% 0px" },
+    );
+
+    observadorTitulo.observe(titulo);
+  }
+}
