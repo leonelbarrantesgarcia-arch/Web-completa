@@ -892,8 +892,7 @@ body::after {
 
 .box,
 .virtue,
-.window,
-.soon {
+.window {
     background-color: rgba(255, 255, 255, 0.04);
     backdrop-filter: blur(1rem);
 }
@@ -1112,11 +1111,67 @@ body::after {
 }
 
 /* ---------- PROYECTOS ---------- */
-.soon {
-    padding: 3rem 1.5rem;
-    border: 0.125rem dashed #9b5cff;
-    border-radius: 1.5rem;
-    text-align: center;
+.proyecto {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    margin-top: 2rem;
+    padding: 2rem var(--sangria);
+    border: 0.0625rem solid rgba(255, 255, 255, 0.08);
+    border-top-color: rgba(255, 255, 255, 0.22);
+    border-radius: 2rem;
+    background: linear-gradient(160deg, #1b2440 0%, #111a2e 55%, #0d1325 100%);
+    box-shadow: 0 2rem 4rem -1rem rgba(0, 0, 0, 0.6);
+}
+
+.proyecto>* {
+    min-width: 0;
+}
+
+.proyecto__vista img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.proyecto__estado {
+    display: inline-block;
+    margin: 0 0 1rem;
+    padding: 0.375rem 0.875rem;
+    border: 0.0625rem solid rgba(57, 255, 136, 0.3);
+    border-radius: 999rem;
+    background-color: rgba(57, 255, 136, 0.08);
+    color: #b6ffd2;
+    font-size: 0.8125rem;
+}
+
+.proyecto__titulo {
+    margin: 0 0 0.75rem;
+    color: #fff;
+    font-size: 1.75rem;
+}
+
+.proyecto__etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.proyecto__etiquetas li {
+    padding: 0.375rem 0.75rem;
+    border: 0.0625rem solid rgba(46, 230, 214, 0.3);
+    border-radius: 0.5rem;
+    color: #8ff5ea;
+    font: 0.8125rem monospace;
+}
+
+.proyecto__nota {
+    margin: 1.5rem 0 0;
+    padding-left: var(--sangria);
 }
 
 @media (max-width: 52rem) {
@@ -1129,6 +1184,7 @@ body::after {
     }
 
     .intro,
+    .proyecto,
     .grid {
         grid-template-columns: 1fr;
     }

@@ -349,7 +349,7 @@ if (!sinMovimiento && "IntersectionObserver" in window) {
     texto:
       ".section__inner > .section__label, .section__inner > .section__title, .tools__label",
     tarjeta: ".box, .virtue, .tool",
-    panel: ".intro, .soon, .cta__card",
+    panel: ".intro, .proyecto, .cta__card",
   };
 
   const observador = new IntersectionObserver(
