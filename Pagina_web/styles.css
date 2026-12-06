@@ -2314,3 +2314,224 @@ body:has(.header__main-nav.is-fixed) .mobile-menu__start {
 .header__main-nav.is-fixed .header__menu-button {
     margin-left: auto;
 }
+
+/* ---------- FONDO CONTINUO Y VIVO ---------- */
+
+/* Manchas de color difuminadas detrás de toda la página */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: -10rem;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::before {
+    background:
+        radial-gradient(40rem 32rem at 80% 20%, rgba(155, 92, 255, 0.32), transparent 70%),
+        radial-gradient(36rem 30rem at 15% 45%, rgba(57, 255, 136, 0.14), transparent 70%),
+        radial-gradient(44rem 34rem at 65% 85%, rgba(77, 124, 255, 0.24), transparent 70%),
+        radial-gradient(30rem 24rem at 30% 90%, rgba(46, 230, 214, 0.12), transparent 70%);
+    animation: aurora 24s ease-in-out infinite alternate;
+}
+
+/* Puntos tipo estrellas, muy tenues */
+body::after {
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.3) 0.0625rem, transparent 0.125rem),
+        radial-gradient(circle, rgba(143, 245, 234, 0.25) 0.0625rem, transparent 0.125rem),
+        radial-gradient(circle, rgba(155, 92, 255, 0.45) 0.09375rem, transparent 0.1875rem);
+    background-size: 13rem 17rem, 19rem 23rem, 29rem 11rem;
+    background-position: 2rem 3rem, 9rem 11rem, 17rem 5rem;
+    animation: deriva 40s ease-in-out infinite alternate;
+}
+
+@keyframes aurora {
+    from {
+        transform: translate(-3rem, -2rem) scale(1);
+    }
+
+    to {
+        transform: translate(3rem, 2rem) scale(1.1);
+    }
+}
+
+@keyframes deriva {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(-4rem, -6rem);
+    }
+}
+
+/* Las secciones dejan ver el fondo: se acaban los cortes de color */
+.section,
+.section--soft,
+.section--light {
+    --fondo: transparent;
+    --texto: #c4cdd5;
+    --titulo: #ffffff;
+    --acento: #8ff5ea;
+}
+
+.cta,
+.footer,
+.footer__top,
+.footer__body {
+    background: transparent;
+    box-shadow: none;
+}
+
+.hero::before,
+.hero::after,
+.about__glow {
+    display: none;
+}
+
+.hero__particles {
+    opacity: 0.45;
+}
+
+/* El bloque de contacto también deja pasar el fondo */
+.cta__card {
+    border: 0.0625rem solid rgba(255, 255, 255, 0.12);
+    background-image: linear-gradient(135deg, rgba(155, 92, 255, 0.3), rgba(46, 230, 214, 0.08));
+    backdrop-filter: blur(1rem);
+}
+
+/* Tarjetas tipo vidrio */
+.box,
+.virtue,
+.window,
+.soon {
+    background-color: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(1rem);
+}
+
+.box,
+.virtue,
+.window {
+    border: 0.0625rem solid rgba(255, 255, 255, 0.1);
+}
+
+.virtue {
+    padding: 2rem;
+    border-radius: 1.25rem;
+}
+
+.tool {
+    border-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    body::before,
+    body::after {
+        animation: none;
+    }
+}
+
+/* ---------- BOTÓN CONTÁCTAME: ESTILO TERMINAL ---------- */
+@property --giro {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.header__contact,
+.header__contact:hover {
+    gap: 0.75rem;
+    padding: 0.5rem 1.25rem 0.5rem 0.5rem;
+    border: 0.125rem solid transparent;
+    border-radius: 0.875rem;
+    background:
+        linear-gradient(#111a2e, #111a2e) padding-box,
+        conic-gradient(from var(--giro), #39ff88, #2ee6d6, #9b5cff, #39ff88) border-box;
+    color: #fff;
+    box-shadow: 0 0 1.25rem rgba(46, 230, 214, 0.2);
+    animation: girar 6s linear infinite;
+}
+
+.header__contact:hover {
+    box-shadow: 0 0 1.75rem rgba(46, 230, 214, 0.45);
+}
+
+/* Ícono propio: >_ con cursor que parpadea */
+.prompt {
+    display: grid;
+    grid-auto-flow: column;
+    place-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    background: linear-gradient(135deg, #39ff88, #2ee6d6);
+    color: #0a0f1e;
+    font: 700 1rem monospace;
+}
+
+.prompt i {
+    font-style: normal;
+    animation: cursor 1s steps(1) infinite;
+}
+
+@keyframes girar {
+    to {
+        --giro: 360deg;
+    }
+}
+
+@keyframes cursor {
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .header__contact,
+    .prompt i {
+        animation: none;
+    }
+}
+
+/* Los símbolos ya controlan su propia transparencia */
+.hero__particles {
+    opacity: 1;
+}
+
+/* ---------- TÍTULOS: SE DIFUMINAN EN LAS ORILLAS ---------- */
+.hero__slides {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+/* Deja libre la zona difuminada cuando el título está quieto */
+.hero__title {
+    padding-inline: 10%;
+}
+
+@media (max-width: 47.9375rem) {
+    .hero__slides {
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+        mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    }
+
+    .hero__title {
+        padding-inline: 8%;
+    }
+}
+
+/* Más ancho en computadora para que los títulos no ganen una línea */
+@media (min-width: 48rem) {
+    .hero__container {
+        padding-inline: 1.5rem;
+    }
+
+    .hero__title {
+        max-width: none;
+    }
+}
