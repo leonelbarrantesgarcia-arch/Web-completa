@@ -1,3 +1,5 @@
+/* -------- CARRUSEL DE TÍTULOS -------- */
+
 const viewport = document.querySelector(".hero__slides");
 const track = viewport.querySelector(".hero__track");
 
@@ -9,7 +11,6 @@ const THRESHOLD = 20;
 
 let index = 1;
 let timer;
-let autoplayEnabled = true;
 let isMoving = false;
 let isDragging = false;
 let startX = 0;
@@ -73,7 +74,6 @@ function goTo(newIndex) {
 
 function scheduleNext() {
   clearTimeout(timer);
-  if (!autoplayEnabled) return;
   timer = setTimeout(() => goTo(index + 1), DELAY);
 }
 
@@ -207,159 +207,84 @@ document.addEventListener("DOMContentLoaded", () => {
     espacio.style.height = fijar ? `${alturaOriginal / fuenteBase}rem` : "0";
   }
 
+  function recalcular() {
+    medirNavbar();
+    actualizarNavbar();
+  }
+
   window.addEventListener("scroll", actualizarNavbar, { passive: true });
-
-  window.addEventListener("resize", () => {
-    medirNavbar();
-    actualizarNavbar();
-  });
-
+  window.addEventListener("resize", recalcular);
   // Al terminar de cargar (logo e íconos) se vuelve a medir
-  window.addEventListener("load", () => {
-    medirNavbar();
-    actualizarNavbar();
-  });
-
-  medirNavbar();
-  actualizarNavbar();
+  window.addEventListener("load", recalcular);
+  recalcular();
 });
 
-/* -------- EFECTO PARALLAX DEL HERO -------- */
-
-const hero = document.querySelector(".hero");
-
-if (hero) {
-  let pendiente = false;
-  // Verdadero hasta el primer scroll
-  let recienCargada = true;
-
-  function actualizarFondo() {
-    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    // El fondo se desplaza según el alto de la ventana
-    const factor = 267.3 / (innerHeight + 3767);
-    // Ajuste extra al cargar
-    const extra = recienCargada ? 0.414 + innerHeight * 0.001228 : 0;
-    const desplazamiento = 0.92 - (scrollY + innerHeight) * factor - extra;
-
-    hero.style.setProperty("--hero-parallax", `${desplazamiento / rem}rem`);
-    pendiente = false;
-  }
-
-  function pedirActualizacion() {
-    if (pendiente) return;
-    pendiente = true;
-    requestAnimationFrame(actualizarFondo);
-  }
-
-  // "once": se ejecuta solo con el primer scroll
-  window.addEventListener("scroll", () => (recienCargada = false), {
-    once: true,
-  });
-  window.addEventListener("scroll", pedirActualizacion, { passive: true });
-  window.addEventListener("resize", pedirActualizacion);
-  actualizarFondo();
-}
-
-/* -------- MENÚ LATERAL MÓVIL -------- */
+/* -------- MENÚ DESPLEGABLE -------- */
 
 document.addEventListener("DOMContentLoaded", () => {
   const botonAbrir = document.querySelector(".header__menu-button");
   const menu = document.querySelector(".mobile-menu");
-  const panel = document.querySelector(".mobile-menu__panel");
   const botonCerrar = document.querySelector(".mobile-menu__close");
   const fondoOscuro = document.querySelector(".mobile-menu__overlay");
 
-  if (!botonAbrir || !menu || !panel || !botonCerrar || !fondoOscuro) {
-    return;
-  }
+  if (!botonAbrir || !menu || !botonCerrar || !fondoOscuro) return;
 
   const reducirMovimiento = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   );
 
-  let estado = "cerrado";
+  let cerrando = false;
 
   function abrirMenu() {
-    if (estado !== "cerrado") return;
+    if (!menu.hidden) return;
 
-    estado = "abriendo";
     menu.hidden = false;
-
     // Preparar la animación de apertura
     void menu.offsetWidth;
-
     menu.classList.add("is-open");
     botonAbrir.setAttribute("aria-expanded", "true");
     botonCerrar.focus();
-
-    if (reducirMovimiento.matches) {
-      estado = "abierto";
-    }
   }
 
   function cerrarMenu() {
-    if (estado === "cerrado" || estado === "cerrando") return;
+    if (menu.hidden || cerrando) return;
 
-    estado = "cerrando";
-
-    // Activar la animación en reversa
+    cerrando = true;
     menu.classList.remove("is-open");
     menu.classList.add("is-closing");
-
     botonAbrir.setAttribute("aria-expanded", "false");
     botonAbrir.focus();
 
-    if (reducirMovimiento.matches) {
-      finalizarCierre();
-    }
+    if (reducirMovimiento.matches) finalizarCierre();
   }
 
   function finalizarCierre() {
     menu.hidden = true;
     menu.classList.remove("is-closing");
-    estado = "cerrado";
+    cerrando = false;
   }
 
-  // Detectar cuando termina la apertura
-  panel.addEventListener("animationend", (event) => {
-    if (
-      event.target === panel &&
-      event.animationName === "mobile-slide-in-right" &&
-      estado === "abriendo"
-    ) {
-      estado = "abierto";
-    }
-  });
-
-  // Detectar cuando termina el cierre
   menu.addEventListener("animationend", (event) => {
-    if (
-      event.target === menu &&
-      event.animationName === "mobile-menu-close" &&
-      estado === "cerrando"
-    ) {
-      finalizarCierre();
-    }
+    if (event.target === menu && cerrando) finalizarCierre();
   });
 
   botonAbrir.addEventListener("click", abrirMenu);
   botonCerrar.addEventListener("click", cerrarMenu);
   fondoOscuro.addEventListener("click", cerrarMenu);
+
   // Al tocar un enlace del menú, se cierra para ver la sección
   menu.querySelectorAll("a").forEach((enlace) => {
     enlace.addEventListener("click", cerrarMenu);
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !menu.hidden) {
-      cerrarMenu();
-    }
+    if (event.key === "Escape") cerrarMenu();
   });
 });
 
 /* -------- SÍMBOLOS DE CÓDIGO DEL INICIO -------- */
 
-const lienzo = document.querySelector(".hero__particles");
+const lienzo = document.querySelector(".inicio__particulas");
 
 if (lienzo) {
   const ctx = lienzo.getContext("2d");
