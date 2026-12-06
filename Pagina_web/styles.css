@@ -667,236 +667,305 @@ section[id] {
 }
 
 /* ---------- FOOTER ---------- */
-.footer {
-    background-color: #0a0f1e;
+/* ==========================================================
+   footer.css  |  Pie de página compacto con la L flotando
+   ========================================================== */
+
+.pie {
+    --alto-letra: 18rem;
+    color: #fff;
     line-height: 1.5;
 }
 
-.footer ul {
+.pie p,
+.pie ul {
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.footer p {
-    margin: 0;
-}
-
-.footer a {
+.pie a {
+    color: inherit;
     text-decoration: none;
 }
 
-/* Franja superior con la línea animada */
-.footer__top {
+/* ---------- Cielo oscuro detrás de la L ---------- */
+.pie__escena {
     position: relative;
-    padding: 3rem 0.75rem 1.5rem;
-    background-color: #0a0f1e;
-    box-shadow: 0 0.125rem 0.25rem rgba(10, 15, 30, 0.75);
+    z-index: 1;
+    height: 19rem;
+    margin-top: 2rem;
+    background:
+        radial-gradient(circle, rgba(255, 255, 255, 0.35) 0.0625rem, transparent 0.125rem) 1rem 2rem / 9rem 7rem,
+        linear-gradient(transparent, rgba(4, 3, 30, 0.9));
 }
 
-.footer__line {
-    max-width: 80rem;
-    height: 0.0625rem;
-    margin: 0 auto;
-    background-image: linear-gradient(-45deg, #9b5cff, #2ee6d6, #4d7cff, #39ff88);
-    background-size: 300% 300%;
-    animation: gradient 20s ease 0.5s infinite;
+/* La L cruza el borde: arriba en el cielo y abajo sobre el pie */
+.pie__letra {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    bottom: -2rem;
+    height: var(--alto-letra);
+    aspect-ratio: 200 / 250;
+    translate: -50% 0;
 }
 
-/* Degradado oscuro del footer */
-.footer__body {
-    padding: 0 0.75rem;
-    background-image: linear-gradient(#0a0f1e 0%, rgba(10, 15, 30, 0.75) 100%);
-}
-
-.footer__container {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    max-width: 80rem;
-    margin: 0 auto;
-    padding-bottom: 1.5rem;
-}
-
-.footer__row {
-    display: flex;
-    gap: 1.5rem;
-    padding: 0 0.75rem;
-}
-
-/* Columna de la marca */
-.footer__brand {
-    display: flex;
-    flex: 0 0 calc((100% - 1.5rem) * 0.33);
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1.5rem;
-}
-
-.footer__intro {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.5rem;
-}
-
-.footer__brand-name {
-    color: #fff;
-    font-size: 2rem;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.03em;
-}
-
-.footer .footer__slogan {
-    margin-top: -0.0625rem;
-    margin-bottom: 0.75rem;
-    color: #f4f6f8;
-    font-size: 1.3125rem;
-    font-weight: 700;
-}
-
-.footer .footer__badges {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-content: start;
-    justify-items: start;
-    align-items: start;
-    gap: 0.75rem;
-}
-
-.footer__badge {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-    height: 2.25rem;
-    padding: 0 0.5rem;
-    border: 1px solid #919eab;
-    border-radius: 4px;
-    color: #dfe3e8;
-    font-size: 0.75rem;
-    font-weight: 500;
-    transition: border 0.3s;
-}
-
-/* Redes sociales */
-.footer .footer__social {
-    display: flex;
-    gap: 1.5rem;
-    padding-bottom: 0.5rem;
-}
-
-.footer__social-link {
-    display: block;
-    width: 1.5rem;
-    height: 1.5rem;
-    transition: 0.25s;
-}
-
-.footer__social-link svg {
+.pie__letra svg {
     display: block;
     width: 100%;
     height: 100%;
-    fill: #f4f6f8;
+    overflow: visible;
+    transform: rotate(-6deg);
+    filter: drop-shadow(0 1.5rem 1.5rem rgba(0, 0, 0, 0.45)) drop-shadow(0 0 2rem rgba(46, 230, 214, 0.35));
+    animation: levitar-pie 6s ease-in-out infinite alternate;
 }
 
-.footer__social-link:hover {
-    opacity: 0.9;
-}
-
-/* Columnas de enlaces */
-.footer__nav {
-    display: flex;
-    flex: 1;
-    gap: 1.5rem;
-}
-
-.footer__column {
-    display: flex;
-    flex: 1 1 0;
-    flex-direction: column;
-    gap: 0.375rem;
-    min-width: 0;
-}
-
-.footer .footer__title {
-    margin-bottom: 0.75rem;
-    padding-bottom: 0.6875rem;
-    border-bottom: 1px solid #2a3a5c;
-    color: #dfe3e8;
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.3;
-}
-
-.footer .footer__list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
-}
-
-.footer__link {
-    color: #fff;
-    font-size: 1rem;
-}
-
-.footer__gradient {
-    background-image: linear-gradient(-30deg, #9b5cff, #2ee6d6, #4d7cff, #39ff88);
-    background-size: 400% 400%;
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: gradient 10s ease 0.25s infinite;
-}
-
-/* Barra legal */
-.footer__bottom {
-    display: flex;
-    gap: 1.5rem;
-    padding: 0.75rem 0.75rem 0;
-    border-top: 1px solid #2a3a5c;
-    color: #fff;
-    font-size: 0.75rem;
-}
-
-.footer__copyright {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    gap: 0.375rem;
-    min-height: 2.125rem;
-}
-
-.footer .footer__legal {
-    display: flex;
-    flex: 1;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-.footer__legal-item {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-/* Puntos separadores */
-.footer__legal-item+.footer__legal-item::before {
-    content: "";
-    width: 0.25rem;
-    height: 0.25rem;
-    margin-bottom: 0.125rem;
+/* Sombra en el "piso": núcleo oscuro, borde suave y reflejo de color */
+.pie__sombra {
+    position: absolute;
+    left: 50%;
+    bottom: -5rem;
+    width: calc(var(--alto-letra) * 0.9);
+    height: 2.5rem;
     border-radius: 50%;
-    background-color: #919eab;
+    background: radial-gradient(closest-side, rgba(3, 2, 20, 0.9), rgba(3, 2, 20, 0.6) 55%, transparent);
+    box-shadow: 0 0 3rem 0.5rem rgba(46, 230, 214, 0.12);
+    translate: -50% 0;
+    animation: sombra-pie 6s ease-in-out infinite alternate;
 }
 
-.footer__legal-link {
-    display: block;
-    padding-bottom: 0.125rem;
-    color: #fff;
-    font-weight: 500;
+.pie__chip {
+    position: absolute;
+    padding: 0.5rem 0.75rem;
+    border: 0.0625rem solid rgba(255, 255, 255, 0.25);
+    border-radius: 0.875rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    font: 700 1.125rem monospace;
+    animation: flotar-chip 5s ease-in-out infinite alternate;
+}
+
+.pie__chip--uno {
+    left: calc(50% + 9rem);
+    top: 5rem;
+}
+
+.pie__chip--dos {
+    right: calc(50% + 9rem);
+    top: 10rem;
+    animation-delay: -2.5s;
+}
+
+/* ---------- El "piso" donde se sienta ---------- */
+.pie__cuerpo {
+    padding: 7rem 1.5rem 1.5rem;
+    border-top: 0.125rem solid rgba(150, 150, 255, 0.35);
+    background: linear-gradient(#1c1a5c 0%, #232170 45%, #34369a 100%);
+    box-shadow: 0 -1rem 2rem rgba(0, 0, 0, 0.35);
+}
+
+.pie__contenido {
+    max-width: 76rem;
+    margin: 0 auto;
+}
+
+.pie__fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    padding-bottom: 1.5rem;
+}
+
+.pie__marca {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    max-width: 32rem;
+}
+
+.pie__logo {
+    flex-shrink: 0;
+    width: 4rem;
+    height: 4rem;
+    filter: drop-shadow(0 0 0.5rem rgba(57, 255, 136, 0.45));
+}
+
+.pie__nombre,
+.pie__base {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #b9bbf0;
+}
+
+.pie .pie__texto {
+    margin-top: 0.375rem;
+    color: #e4e5ff;
+    font-size: 0.875rem;
+}
+
+.pie__lado {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1.25rem;
+}
+
+.pie .pie__menu,
+.pie .pie__redes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+}
+
+.pie__menu a {
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: color 0.3s;
+}
+
+.pie__menu a:hover {
+    color: #39ff88;
+}
+
+.pie .pie__redes {
+    gap: 0.75rem;
+}
+
+.pie__redes a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.12);
+    font-size: 0.875rem;
+    font-weight: 700;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.pie__redes a:hover {
+    transform: translateY(-0.125rem);
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+.pie__redes svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: currentColor;
+}
+
+.pie__redes .pie__whatsapp {
+    padding: 0 1.125rem;
+    background-color: #1f9d63;
+}
+
+.pie__redes .pie__whatsapp:hover {
+    background-color: #25b673;
+}
+
+.pie__base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 1.25rem;
+    border-top: 0.0625rem solid rgba(255, 255, 255, 0.14);
+}
+
+.pie__legales {
+    display: flex;
+    gap: 1.25rem;
+}
+
+.pie__legales a:hover {
+    color: #39ff88;
+}
+
+/* ---------- Celular y tablet ---------- */
+@media (max-width: 56rem) {
+    .pie {
+        --alto-letra: 13rem;
+    }
+
+    .pie__escena {
+        height: 15rem;
+    }
+
+    .pie__chip--uno {
+        left: auto;
+        right: 1rem;
+        top: 3rem;
+    }
+
+    .pie__chip--dos {
+        right: auto;
+        left: 1rem;
+        top: 8rem;
+    }
+
+    .pie__cuerpo {
+        padding-top: 6.5rem;
+    }
+
+    .pie__fila,
+    .pie__marca,
+    .pie__lado {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .pie .pie__menu,
+    .pie .pie__redes,
+    .pie__base {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@keyframes levitar-pie {
+    from {
+        translate: 0 -0.75rem;
+    }
+
+    to {
+        translate: 0 0.5rem;
+    }
+}
+
+/* Cuando la L sube, la sombra se achica y se aclara */
+@keyframes sombra-pie {
+    from {
+        scale: 0.85;
+        opacity: 0.7;
+    }
+
+    to {
+        scale: 1.05;
+        opacity: 1;
+    }
+}
+
+@keyframes flotar-chip {
+    from {
+        translate: 0 -0.5rem;
+    }
+
+    to {
+        translate: 0 0.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pie * {
+        animation: none !important;
+    }
 }
 
 /* ---------- CTA (bloque morado) ---------- */

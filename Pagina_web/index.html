@@ -406,104 +406,111 @@
         </div>
     </section>
 
-    <footer class="footer">
-        <div class="footer__top">
-            <div class="footer__line"></div>
+    <footer class="pie">
+        <!-- La L flotando sobre el pie de página -->
+        <div class="pie__escena" aria-hidden="true">
+            <span class="pie__chip pie__chip--uno">&lt;/&gt;</span>
+            <span class="pie__chip pie__chip--dos">{ }</span>
+            <div class="pie__sombra"></div>
+            <div class="pie__letra">
+                <svg viewBox="20 0 200 250">
+                    <defs>
+                        <path id="mascotaForma"
+                            d="M30 30a12 12 0 0 1 12-12h36a12 12 0 0 1 12 12v140h90a12 12 0 0 1 12 12v44a12 12 0 0 1-12 12H42a12 12 0 0 1-12-12z" />
+                        <linearGradient id="mascotaCara" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#b6ffd2" />
+                            <stop offset="0.35" stop-color="#39ff88" />
+                            <stop offset="0.65" stop-color="#2ee6d6" />
+                            <stop offset="1" stop-color="#9b5cff" />
+                        </linearGradient>
+                        <linearGradient id="mascotaLado" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#1c8f7a" />
+                            <stop offset="1" stop-color="#43277a" />
+                        </linearGradient>
+                    </defs>
+                    <use href="#mascotaForma" transform="translate(24 -12)" fill="url(#mascotaLado)" />
+                    <use href="#mascotaForma" transform="translate(22 -11)" fill="url(#mascotaLado)" />
+                    <use href="#mascotaForma" transform="translate(20 -10)" fill="url(#mascotaLado)" />
+                    <use href="#mascotaForma" transform="translate(18 -9)" fill="url(#mascotaLado)" />
+                    <use href="#mascotaForma" transform="translate(16 -8)" fill="url(#mascotaLado)" />
+                    <use href="#mascotaForma" transform="translate(14 -7)" fill="url(#mascotaLado)" />
+                    <use href="#mascotaForma" transform="translate(12 -6)" fill="url(#mascotaLado)" />
+                    <use href="#mascotaForma" transform="translate(10 -5)" fill="url(#mascotaLado)" />
+                    <use href="#mascotaForma" transform="translate(8 -4)" fill="url(#mascotaLado)" />
+                    <use href="#mascotaForma" transform="translate(6 -3)" fill="url(#mascotaLado)" />
+                    <use href="#mascotaForma" transform="translate(4 -2)" fill="url(#mascotaLado)" />
+                    <use href="#mascotaForma" transform="translate(2 -1)" fill="url(#mascotaLado)" />
+                    <use href="#mascotaForma" fill="url(#mascotaCara)" stroke="#fff" stroke-opacity="0.55"
+                        stroke-width="2" />
+                </svg>
+            </div>
         </div>
 
-        <div class="footer__body">
-            <div class="footer__container">
-                <div class="footer__row">
-                    <div class="footer__brand">
-                        <div class="footer__intro">
-                            <p class="footer__brand-name">
-                                <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
-                                    <rect x="2" y="2" width="60" height="60" rx="15" fill="#14253a" stroke="#39ff88"
-                                        stroke-width="4" />
-                                    <path d="M18 13h10v29h17v10H18z" fill="#39ff88" />
-                                    <circle cx="47" cy="36" r="4.5" fill="#9b5cff" />
-                                </svg>
-                                Leo<span class="header__brand-dot">.</span>
-                            </p>
-                            <p class="footer__slogan">Desarrollo de sistemas<br>a medida</p>
-                            <ul class="footer__badges">
-                                <li><span class="footer__badge">Costa Rica</span></li>
-                                <li><span class="footer__badge">Ing. en Sistemas</span></li>
-                                <li><span class="footer__badge">U. Latina · 2025</span></li>
-                            </ul>
+        <div class="pie__cuerpo">
+            <div class="pie__contenido">
+                <div class="pie__fila">
+                    <div class="pie__marca">
+                        <svg class="pie__logo" viewBox="0 0 64 64" aria-hidden="true">
+                            <rect x="2" y="2" width="60" height="60" rx="15" fill="#14253a" stroke="#39ff88"
+                                stroke-width="4" />
+                            <path d="M18 13h10v29h17v10H18z" fill="#39ff88" />
+                            <circle cx="47" cy="36" r="4.5" fill="#9b5cff" />
+                        </svg>
+                        <div>
+                            <p class="pie__nombre">Leonel Barrantes García · Costa Rica</p>
+                            <p class="pie__texto">Ingeniero en sistemas computacionales. Desarrollo páginas web,
+                                aplicaciones y sistemas a la medida de tu negocio.</p>
                         </div>
+                    </div>
 
-                        <ul class="footer__social">
+                    <div class="pie__lado">
+                        <nav aria-label="Pie de página">
+                            <ul class="pie__menu">
+                                <li><a href="#sobre-mi">Sobre mí</a></li>
+                                <li><a href="#servicios">Servicios</a></li>
+                                <li><a href="#virtudes">Virtudes</a></li>
+                                <li><a href="#proyectos">Proyectos</a></li>
+                                <li><a href="#contacto">Contáctame</a></li>
+                            </ul>
+                        </nav>
+                        <ul class="pie__redes">
                             <li>
-                                <a href="https://github.com/leonelbarrantesgarcia-arch" class="footer__social-link"
-                                    aria-label="GitHub" target="_blank" rel="noopener">
+                                <a href="https://github.com/leonelbarrantesgarcia-arch" target="_blank" rel="noopener"
+                                    aria-label="GitHub">
                                     <svg viewBox="0 0 24 24" aria-hidden="true">
-                                        <path fill-rule="evenodd"
+                                        <path
                                             d="M12.01 2.17C6.47 2.17 2 6.67 2 12.25c0 4.46 2.87 8.23 6.84 9.56.5.1.68-.22.68-.48 0-.23-.02-1.03-.02-1.87-2.78.6-3.36-1.2-3.36-1.2-.45-1.17-1.11-1.47-1.11-1.47-.91-.62.07-.62.07-.62 1.01.07 1.54 1.03 1.54 1.03.89 1.54 2.34 1.1 2.92.83.08-.65.35-1.1.63-1.35-2.22-.23-4.56-1.1-4.56-4.97 0-1.1.4-2 1.03-2.7-.1-.25-.45-1.29.1-2.67 0 0 .85-.27 2.75 1.03a9.644 9.644 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.39.2 2.42.1 2.67.65.7 1.03 1.6 1.03 2.7 0 3.87-2.34 4.72-4.57 4.97.36.32.68.92.68 1.87 0 1.35-.02 2.44-.02 2.77 0 .27.18.58.68.48 3.98-1.34 6.84-5.11 6.84-9.57.02-5.58-4.47-10.08-9.99-10.08Z" />
                                     </svg>
                                 </a>
                             </li>
                             <li>
-                                <a href="mailto:leonelbarrantesgarcia@gmail.com" class="footer__social-link"
-                                    aria-label="Correo">
+                                <a href="mailto:leonelbarrantesgarcia@gmail.com" aria-label="Correo">
                                     <svg viewBox="0 0 24 24" aria-hidden="true">
                                         <path
-                                            d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                                            d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5z" />
                                     </svg>
                                 </a>
                             </li>
-                            <!-- LinkedIn: agrégalo aquí cuando lo actualices -->
+                            <li>
+                                <a class="pie__whatsapp" target="_blank" rel="noopener"
+                                    href="https://wa.me/50661186546?text=Hola%20Leo%2C%20vi%20tu%20p%C3%A1gina%20y%20me%20gustar%C3%ADa%20hablar%20de%20un%20proyecto.">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path
+                                            d="M12 3C6.5 3 2 6.8 2 11.5c0 2.2 1 4.2 2.7 5.7L4 21l4.3-1.9c1.2.4 2.4.6 3.7.6 5.500 0 10-3.800 10-8.200S17.500 3 12 3z" />
+                                    </svg>
+                                    WhatsApp
+                                </a>
+                            </li>
                         </ul>
                     </div>
-
-                    <nav class="footer__nav" aria-label="Pie de página">
-                        <div class="footer__column">
-                            <p class="footer__title">Secciones</p>
-                            <ul class="footer__list">
-                                <li><a href="#sobre-mi" class="footer__link">Sobre mí</a></li>
-                                <li><a href="#servicios" class="footer__link">Servicios</a></li>
-                                <li><a href="#herramientas" class="footer__link">Tecnologías</a></li>
-                                <li><a href="#virtudes" class="footer__link">Virtudes</a></li>
-                                <li><a href="#proyectos" class="footer__link">Proyectos</a></li>
-                            </ul>
-                        </div>
-                        <div class="footer__column">
-                            <p class="footer__title">Tecnologías</p>
-                            <ul class="footer__list">
-                                <li><a href="#herramientas" class="footer__link">JavaScript</a></li>
-                                <li><a href="#herramientas" class="footer__link">Node.js</a></li>
-                                <li><a href="#herramientas" class="footer__link">PHP</a></li>
-                                <li><a href="#herramientas" class="footer__link">C# y C++</a></li>
-                                <li><a href="#herramientas" class="footer__link">HTML5 y CSS3</a></li>
-                            </ul>
-                        </div>
-                        <div class="footer__column">
-                            <p class="footer__title">Contacto</p>
-                            <ul class="footer__list">
-                                <li><a href="mailto:leonelbarrantesgarcia@gmail.com"
-                                        class="footer__link">leonelbarrantesgarcia@gmail.com</a></li>
-                                <li><a href="https://wa.me/50661186546" class="footer__link" target="_blank"
-                                        rel="noopener">WhatsApp</a></li>
-                                <li><a href="https://github.com/leonelbarrantesgarcia-arch" class="footer__link"
-                                        target="_blank" rel="noopener">GitHub</a></li>
-                                <li><a href="#contacto" class="footer__link"><strong class="footer__gradient">Trabajemos
-                                            juntos</strong></a></li>
-                            </ul>
-                        </div>
-                    </nav>
                 </div>
 
-                <div class="footer__bottom">
-                    <p class="footer__copyright">
-                        <span>©</span>
-                        <span>2026</span>
-                        <span>Leonel Barrantes García. Todos los derechos reservados.</span>
-                    </p>
-                    <ul class="footer__legal">
-                        <li class="footer__legal-item"><span class="footer__legal-link">Hecho con HTML, CSS y
-                                JavaScript</span></li>
-                        <li class="footer__legal-item"><span class="footer__legal-link">Alojado en Firebase</span></li>
-                    </ul>
+                <div class="pie__base">
+                    <p>© 2026 · Leonel Barrantes García · Costa Rica · Todos los derechos reservados</p>
+                    <nav class="pie__legales" aria-label="Información legal">
+                        <a href="legal.html#aviso-legal">Aviso legal</a>
+                        <a href="legal.html#privacidad">Privacidad</a>
+                    </nav>
                 </div>
             </div>
         </div>
