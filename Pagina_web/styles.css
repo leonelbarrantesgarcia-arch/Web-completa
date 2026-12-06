@@ -601,6 +601,8 @@ body::after {
     position: relative;
     z-index: 0;
     isolation: isolate;
+    overflow-x: clip;
+    /* el brillo de la L no ensancha la página */
 }
 
 .inicio__particulas {
@@ -623,6 +625,7 @@ body::after {
 
 .portada__contenido {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     gap: 1rem;
     max-width: var(--ancho);
