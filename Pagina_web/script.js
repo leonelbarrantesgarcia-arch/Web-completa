@@ -356,56 +356,50 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
-/* -------- PARTÍCULAS DEL INICIO -------- */
+
+/* -------- SÍMBOLOS DE CÓDIGO DEL INICIO -------- */
 
 const lienzo = document.querySelector(".hero__particles");
 
 if (lienzo) {
   const ctx = lienzo.getContext("2d");
-  const colores = ["#39ff88", "#2ee6d6", "#9b5cff", "#4d7cff"];
+  const simbolos = ["</>", "{ }", ">_", "( )", ";", "=>", "[ ]"];
+  const colores = ["#39ff88", "#2ee6d6", "#9b5cff"];
   const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let puntos = [];
+  let figuras = [];
 
   function preparar() {
     lienzo.width = lienzo.offsetWidth;
     lienzo.height = lienzo.offsetHeight;
-    // Menos puntos en pantallas pequeñas
-    const cantidad = Math.min(90, Math.floor(lienzo.width / 16));
-    puntos = Array.from({ length: cantidad }, (_, i) => ({
-      x: Math.random() * lienzo.width,
+    // Menos símbolos en pantallas pequeñas
+    const cantidad = Math.max(8, Math.min(22, Math.floor(lienzo.width / 70)));
+    const columna = lienzo.width / cantidad;
+    figuras = Array.from({ length: cantidad }, (_, i) => ({
+      // Cada uno en su columna para que no se amontonen
+      x: columna * i + Math.random() * columna * 0.6,
       y: Math.random() * lienzo.height,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
+      velocidad: 0.08 + Math.random() * 0.14,
+      tamano: 0.875 + Math.random() * 0.875,
+      texto: simbolos[i % simbolos.length],
       color: colores[i % colores.length],
     }));
   }
 
   function dibujar() {
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
     ctx.clearRect(0, 0, lienzo.width, lienzo.height);
 
-    puntos.forEach((p, i) => {
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.x < 0 || p.x > lienzo.width) p.vx *= -1;
-      if (p.y < 0 || p.y > lienzo.height) p.vy *= -1;
+    figuras.forEach((f) => {
+      // Suben despacio y vuelven a entrar por abajo
+      f.y -= f.velocidad;
+      if (f.y < -2 * rem) f.y = lienzo.height + 2 * rem;
 
-      // Líneas entre puntos cercanos
-      puntos.slice(i + 1).forEach((q) => {
-        const distancia = Math.hypot(p.x - q.x, p.y - q.y);
-        if (distancia > 120) return;
-        ctx.globalAlpha = (1 - distancia / 120) * 0.35;
-        ctx.strokeStyle = "#8ff5ea";
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-        ctx.lineTo(q.x, q.y);
-        ctx.stroke();
-      });
-
-      ctx.globalAlpha = 0.8;
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
-      ctx.fill();
+      // Más tenues en el centro para no competir con el título
+      const lejos = Math.abs(f.x - lienzo.width / 2) / (lienzo.width / 2);
+      ctx.globalAlpha = 0.08 + lejos * 0.3;
+      ctx.fillStyle = f.color;
+      ctx.font = `700 ${f.tamano * rem}px monospace`;
+      ctx.fillText(f.texto, f.x, f.y);
     });
 
     if (!quieto) requestAnimationFrame(dibujar);
@@ -418,13 +412,3 @@ if (lienzo) {
     if (quieto) dibujar();
   });
 }
-
-/* -------- PADS DE LA CONSOLA DE DJ -------- */
-
-// Cada toque enciende o apaga el pad
-document.querySelectorAll(".pad").forEach((pad) => {
-  pad.addEventListener("click", () => {
-    const encendido = pad.getAttribute("aria-pressed") === "true";
-    pad.setAttribute("aria-pressed", String(!encendido));
-  });
-});
